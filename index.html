@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Конструктор Квиза (Genially Friendly)</title>
+    <title>Говорящий аватар · Креативные уроки</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root { --bg: #120C1C; --surface: #1E1234; --primary: #A450F3; --accent: #F72585; --text: #EAE2FF; --border: #3A2E59; --input-bg: #0b0711; --danger: #ff4757; --success: #2ecc71; }
@@ -14,7 +14,7 @@
         h1 { text-align: center; margin-bottom: 20px; font-size: 1.5rem; text-shadow: 0 0 10px var(--accent); }
         
         .editor-layout { display: flex; flex-wrap: wrap; gap: 20px; }
-        .col { flex: 1; min-width: 320px; display: flex; flex-direction: column; gap: 12px; }
+        .col { flex: 1; min-width: min(320px,100%); display: flex; flex-direction: column; gap: 12px; }
         
         #preview-box {
             position: relative;
@@ -70,7 +70,7 @@
         .section-title { font-weight: 600; color: var(--primary); margin-top: 5px; display: block; border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 8px; font-size: 0.95rem; }
         .row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
         
-        #quest-container { max-height: 300px; overflow-y: auto; padding-right: 5px; border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: rgba(0,0,0,0.2); scrollbar-width: thin; }
+        #quest-container { max-height: 470px; overflow-y: auto; padding-right: 5px; border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: rgba(0,0,0,0.2); scrollbar-width: thin; }
         .q-card { background: var(--surface); border: 1px solid var(--border); padding: 10px; border-radius: 10px; margin-bottom: 8px; }
         .q-header { display: flex; justify-content: space-between; margin-bottom: 8px; align-items: center; }
         .q-type { font-size: 0.75rem; background: var(--primary); padding: 2px 6px; border-radius: 4px; }
@@ -89,6 +89,27 @@
         .add-btn:hover { background: rgba(255,255,255,0.1); color: white; }
 
         .btn { width: 100%; padding: 10px; border: none; border-radius: 8px; background: linear-gradient(90deg, #A450F3, #F72585); color: white; font-weight: 600; cursor: pointer; margin-top: 15px; font-size: 0.9rem; }
+        .actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+        .actions .btn {margin:0;font-size:.85rem;min-height:42px}
+        .secondary {background:var(--border)}
+        .notice {font-size:.82rem;color:#c2b9db;line-height:1.55;margin:5px 0}
+        .author {border-top:1px solid var(--border);text-align:center;padding:15px 4px 0;margin-top:22px;color:#c2b9db;font-size:.82rem}
+        .status {min-height:2em;font-size:.8rem;color:#eae2ff;overflow-wrap:anywhere}
+        .q-inp {font-family:inherit}
+        textarea.q-inp {resize:vertical;min-height:52px}
+        .bubble-cont {min-width:0}
+        .bubble,.opt-btn {overflow-wrap:anywhere;max-width:100%}
+        math {font-size:1.12em;white-space:normal}
+        .chat-media img {background:transparent}
+        .chat-input {min-width:0}
+        .avatar-ring:focus-visible,.close-btn:focus-visible,.opt-btn:focus-visible,.send-btn:focus-visible {outline:2px solid #fff;outline-offset:3px}
+        .q-header button {margin-left:5px}
+        .chat-window:not(.open){visibility:hidden}
+        .avatar-ring[hidden] {display:none}
+        .opt-btn:disabled,.send-btn:disabled {opacity:.55;cursor:default}
+        .math-note code {color:#ffd2eb}
+        .body-preview {width:100%;height:100%;margin:0;padding:0;overflow:hidden}
+        @media(max-width:600px){#editor-container{padding:10px}.editor-layout{gap:12px}#preview-box{height:500px}.col{min-width:100%}}
         textarea.code-output { width: 100%; height: 70px; background: #0b0711; border: 1px solid var(--border); color: #888; border-radius: 8px; padding: 10px; resize: none; font-size:10px; margin-top: 10px; }
     </style>
 </head>
@@ -100,15 +121,15 @@
         
         <!-- EDITOR -->
         <div class="col">
-            <span class="section-title" id="sec-1">1. Язык и Аватар</span>
+            <span class="section-title" id="sec-1">1. Язык игры и аватар</span>
             <div class="row">
-                <select id="inp-lang" onchange="changeLang()">
+                <select id="inp-lang" style="flex:1;min-width:0" onchange="changeLang()">
                     <option value="ru">🇷🇺 Русский</option>
                     <option value="en">🇬🇧 English</option>
                 </select>
-                <div style="flex:1; display:flex; align-items:center; gap:5px;">
+                <div style="flex:0 0 94px; display:flex; align-items:center; gap:5px;">
                     <span style="font-size:0.8rem" id="lbl-color">Цвет:</span>
-                    <input type="color" id="inp-accent" value="#F72585" style="flex:1;">
+                    <input type="color" id="inp-accent" value="#F72585" style="width:48px;flex-shrink:0;">
                 </div>
             </div>
             <label class="custom-file">
@@ -116,6 +137,7 @@
                 <input type="file" id="inp-img" accept="image/*" class="file-input">
             </label>
 
+            <div class="q-input-group"><label class="q-label" for="inp-name">Имя аватара (необязательно)</label><input id="inp-name" type="text" placeholder="Аватар"></div>
             <span class="section-title" id="sec-2">2. Таймер</span>
             <div class="row">
                 <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
@@ -126,7 +148,7 @@
             </div>
 
             <span class="section-title" id="sec-3">3. Вопросы</span>
-            <div id="quest-container"></div>
+            <p class="notice math-note">Формулы LaTeX: <code> $x^2$ </code>, <code> $\frac{1}{2}$ </code>, <code> $\sqrt{16}$ </code>. Используйте $…$ для формул, а варианты ответа вводите по одному на строке.</p><div id="quest-container"></div>
             <button class="add-btn" id="btn-add" onclick="addQuest()">+ Добавить вопрос</button>
         </div>
 
@@ -145,12 +167,25 @@
                 <input type="text" id="inp-lose" value="Упс... попробуй еще раз!">
             </div>
 
-            <button id="btn-copy" class="btn">Скопировать код</button>
+            <span class="section-title">5. Проект и экспорт</span>
+            <div class="actions">
+                <button id="btn-save" class="btn">💾 Сохранить проект</button>
+                <button id="btn-download-project" class="btn secondary">⬇ Скачать JSON</button>
+                <button id="btn-load" class="btn secondary">📂 Загрузить JSON</button>
+                <button id="btn-html" class="btn">⬇ Скачать HTML</button>
+                <button id="btn-copy" class="btn">Скопировать код</button>
+                <button id="btn-light" class="btn">Облегчить код</button>
+                <button id="btn-code-file" class="btn secondary">⬇ Скачать код</button>
+                <button id="btn-reset" class="btn secondary">Новый проект</button>
+            </div>
+            <input id="project-file" type="file" accept=".json,application/json" hidden>
+            <p class="notice">JSON — для дальнейшего редактирования. HTML — готовая игра, работает без интернета. «Облегчить код» создаёт компактный iframe для Genially.</p>
+            <div id="save-status" class="status" role="status" aria-live="polite"></div>
             <textarea id="output-code" class="code-output" readonly placeholder="Здесь появится готовый код..."></textarea>
             
             <p style="font-size: 0.8rem; color: #888; text-align: center; margin-top:10px;">
-                Этот код идеально подходит для Genially (Insert -> Other).<br>
-                Он адаптирован под размер слайда.
+                В Genially: Вставка → Другое → вставьте код.
+                Размер окна адаптируется к размеру вставленного блока.
             </p>
         </div>
 
@@ -158,22 +193,22 @@
         <div class="col" style="flex: 1.5;">
             <div id="preview-box">
                 <div class="widget-wrapper">
-                    <div class="avatar-ring" id="prev-ring" onclick="toggleChat()">
-                        <img id="prev-img-ring" src="">
-                    </div>
+                    <button type="button" class="avatar-ring" id="prev-ring" aria-label="Открыть чат">
+                        <img id="prev-img-ring" alt="">
+                    </button>
                     <div class="chat-window" id="prev-chat">
                         <div class="chat-header">
                             <div class="header-info">
-                                <img id="prev-img-head" class="header-avatar" src="">
+                                <img id="prev-img-head" class="header-avatar" alt="">
                                 <span id="prev-name">Аватар</span>
                             </div>
                             <div id="prev-timer" class="timer-display">00:00</div>
-                            <button class="close-btn" onclick="toggleChat()">×</button>
+                            <button class="close-btn" aria-label="Закрыть чат">×</button>
                         </div>
                         <div class="chat-messages" id="prev-msgs"></div>
                         <div class="chat-input-area" id="prev-input-area">
                             <input type="text" class="chat-input" id="prev-in" placeholder="Ваш ответ...">
-                            <button class="send-btn" onclick="simSend()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+                            <button class="send-btn" aria-label="Отправить ответ"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
                         </div>
                     </div>
                 </div>
@@ -182,17 +217,11 @@
         </div>
 
     </div>
+    <footer class="author">© Креативные уроки. Все права защищены, принадлежат Гальмиз Марии Александровне. · Версия 2.0</footer>
 </div>
 
-<!-- Hidden Audios for Preview -->
-<audio id="prev-aud-click"></audio>
-<audio id="prev-aud-ping"></audio>
-<audio id="prev-aud-type"></audio>
-<audio id="prev-aud-correct"></audio>
-<audio id="prev-aud-wrong"></audio>
-
+<script src="vendor/katex.js"></script>
 <script>
-    // --- DATA & STATE ---
     const defBot = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23cccccc'%3E%3Cpath d='M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2'/%3E%3C/svg%3E";
     const defUser = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23888888'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E";
 
@@ -238,542 +267,98 @@
     const sCorrect = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQAEABAAZGF0YQQAAAD//wAA//8=";
     const sWrong = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAADq6urq6uo=";
 
-    let state = {
-        lang: 'ru',
-        avatar: defBot,
-        quests: [
-            { type: 'text', q: 'Сколько будет 2+2?', a: '4', opts: '', img: null, aud: null },
-            { type: 'choice', q: 'Столица Франции?', a: 'Париж', opts: 'Лондон,Париж,Берлин', img: null, aud: null }
-        ],
-        chatOpen: false,
-        gameActive: false,
-        qIndex: 0,
-        correctAnswers: 0,
-        wrongAnswers: 0,
-        timerVal: 300,
-        interval: null
-    };
-
-    // --- DOM ELEMENTS ---
-    const els = {
-        questCont: document.getElementById('quest-container'),
-        imgInp: document.getElementById('inp-img'),
-        prevRing: document.getElementById('prev-img-ring'),
-        prevHead: document.getElementById('prev-img-head'),
-        prevName: document.getElementById('prev-name'),
-        msgs: document.getElementById('prev-msgs'),
-        chatWin: document.getElementById('prev-chat'),
-        inpArea: document.getElementById('prev-input-area'),
-        userInp: document.getElementById('prev-in'),
-        tmrDisplay: document.getElementById('prev-timer'),
-        accent: document.getElementById('inp-accent'),
-        tmrOn: document.getElementById('inp-timer-on'),
-        tmrMin: document.getElementById('inp-timer-min'),
-        msgWinAll: document.getElementById('inp-win-all'),
-        msgWinHalf: document.getElementById('inp-win-half'),
-        msgLose: document.getElementById('inp-lose'),
-        code: document.getElementById('output-code'),
-        copy: document.getElementById('btn-copy'),
-        label: document.getElementById('label-img'),
-        auType: document.getElementById('prev-aud-type'),
-        auClick: document.getElementById('prev-aud-click'),
-        auPing: document.getElementById('prev-aud-ping'),
-        auCorrect: document.getElementById('prev-aud-correct'),
-        auWrong: document.getElementById('prev-aud-wrong')
-    };
-
-    els.auType.src = sType; els.auClick.src = sClick; els.auPing.src = sPing;
-    els.auCorrect.src = sCorrect; els.auWrong.src = sWrong;
-
-    // --- LANGUAGE LOGIC ---
-    window.changeLang = () => {
-        state.lang = document.getElementById('inp-lang').value;
-        const t = texts[state.lang];
-        
-        // Update UI
-        document.getElementById('ui-title').innerText = t.title;
-        document.getElementById('sec-1').innerText = t.s1; document.getElementById('sec-2').innerText = t.s2;
-        document.getElementById('sec-3').innerText = t.s3; document.getElementById('sec-4').innerText = t.s4;
-        document.getElementById('lbl-color').innerText = t.col; document.getElementById('label-img').innerText = state.avatar === defBot ? t.up : t.done;
-        document.getElementById('lbl-timer').innerText = t.tmr; document.getElementById('lbl-min').innerText = t.min;
-        document.getElementById('btn-add').innerText = t.add; 
-        document.getElementById('lbl-win-all').innerText = t.lblWinAll; 
-        document.getElementById('lbl-win-half').innerText = t.lblWinHalf;
-        document.getElementById('lbl-lose').innerText = t.lblLose;
-        els.copy.innerText = t.btn; document.getElementById('preview-hint').innerText = t.hint;
-        
-        // Update Widget Defaults
-        els.msgWinAll.value = t.wWinAll; els.msgWinHalf.value = t.wWinHalf; els.msgLose.value = t.wLose;
-        els.prevName.innerText = t.wName; els.userInp.placeholder = t.wPh;
-
-        // Reset Quests text if they are default
-        if(state.quests.length === 2 && state.quests[0].q === 'Сколько будет 2+2?' && state.lang === 'en') {
-             state.quests[0].q = "How much is 2+2?";
-             state.quests[1].q = "Capital of France?"; state.quests[1].a = "Paris"; state.quests[1].opts = "London,Paris,Berlin";
-        }
-
-        renderQuests();
-    };
-
-    // --- EDITOR LOGIC ---
-    function renderQuests() {
-        const t = texts[state.lang];
-        els.questCont.innerHTML = '';
-        state.quests.forEach((q, i) => {
-            const card = document.createElement('div'); card.className = 'q-card';
-            
-            const head = document.createElement('div'); head.className = 'q-header';
-            head.innerHTML = `<span class="q-type">${q.type === 'text' ? t.qText : t.qChoice}</span>`;
-            const delBtn = document.createElement('button'); delBtn.className = 'q-del';
-            delBtn.innerHTML = '×'; delBtn.onclick = () => { state.quests.splice(i, 1); renderQuests(); };
-            head.appendChild(delBtn);
-            card.appendChild(head);
-
-            const typeGrp = mkInpGroup(t.qType);
-            const sel = document.createElement('select'); sel.className = 'q-inp';
-            sel.innerHTML = `<option value="text">${t.qText}</option><option value="choice">${t.qChoice}</option>`;
-            sel.value = q.type;
-            sel.onchange = (e) => { state.quests[i].type = e.target.value; renderQuests(); };
-            typeGrp.appendChild(sel);
-            card.appendChild(typeGrp);
-
-            const qGrp = mkInpGroup(t.qQ);
-            const inpQ = document.createElement('input'); inpQ.className = 'q-inp';
-            inpQ.value = q.q; inpQ.oninput = (e) => state.quests[i].q = e.target.value;
-            qGrp.appendChild(inpQ);
-            card.appendChild(qGrp);
-
-            const mBar = document.createElement('div'); mBar.className = 'q-media-bar';
-            const lbImg = document.createElement('label'); lbImg.className = 'media-btn' + (q.img ? ' active' : '');
-            lbImg.innerHTML = `🖼️ ${q.img ? t.mImgOk : t.mImg}`;
-            const fiImg = document.createElement('input'); fiImg.type='file'; fiImg.accept='image/*'; fiImg.className='file-input';
-            fiImg.onchange = (e) => updateQuestMedia(i, 'img', e.target.files[0]);
-            lbImg.appendChild(fiImg);
-            
-            const lbAud = document.createElement('label'); lbAud.className = 'media-btn' + (q.aud ? ' active' : '');
-            lbAud.innerHTML = `🎵 ${q.aud ? t.mAudOk : t.mAud}`;
-            const fiAud = document.createElement('input'); fiAud.type='file'; fiAud.accept='audio/*'; fiAud.className='file-input';
-            fiAud.onchange = (e) => updateQuestMedia(i, 'aud', e.target.files[0]);
-            lbAud.appendChild(fiAud);
-
-            mBar.appendChild(lbImg); mBar.appendChild(lbAud);
-            card.appendChild(mBar);
-
-            if (q.type === 'choice') {
-                const oGrp = mkInpGroup(t.qOpts);
-                const inpO = document.createElement('input'); inpO.className = 'q-inp';
-                inpO.value = q.opts; inpO.placeholder = state.lang==='ru' ? "Да,Нет" : "Yes,No";
-                inpO.oninput = (e) => state.quests[i].opts = e.target.value;
-                oGrp.appendChild(inpO);
-                card.appendChild(oGrp);
-            }
-
-            const aGrp = mkInpGroup(t.qAns);
-            const inpA = document.createElement('input'); inpA.className = 'q-inp';
-            inpA.value = q.a; inpA.oninput = (e) => state.quests[i].a = e.target.value;
-            aGrp.appendChild(inpA);
-            card.appendChild(aGrp);
-
-            els.questCont.appendChild(card);
-        });
+    const $=id=>document.getElementById(id);
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const mathRE=/\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$|\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g;
+    function formulas(s){return Array.from(String(s??'').matchAll(mathRE),m=>m[1]||m[2]||m[3]||m[4]);}
+    function compileMath(s,dict){for(const f of formulas(s)){if(Object.hasOwn(dict,f))continue;try{dict[f]=katex.renderToString(f,{output:'mathml',throwOnError:true,trust:false,strict:'ignore',maxExpand:500,maxSize:20});}catch{dict[f]=esc(f);}}}
+    function choices(v){let raw=String(v??'');if(raw.includes('\n'))return raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);let list=[],part='',math=false;for(let ch of raw){if(ch==='$')math=!math;if(ch===','&&!math){list.push(part.trim());part='';}else part+=ch;}list.push(part.trim());return list.filter(Boolean);}
+    function defaultProject(){return {format:'talking-avatar',version:2,lang:'ru',avatar:defBot,name:'',accent:'#f72585',timer:false,minutes:5,winAll:texts.ru.wWinAll,winHalf:texts.ru.wWinHalf,lose:texts.ru.wLose,quests:[{type:'text',q:'Сколько будет 2+2?',a:'4',opts:'',img:null,aud:null},{type:'choice',q:'Столица Франции?',a:'Париж',opts:'Лондон\nПариж\nБерлин',img:null,aud:null}]}}
+    let project=defaultProject(),preview=null,lastCode='',compactMode=false,revision=0,saveTimer;
+    const validData=(s,type)=>typeof s==='string' && new RegExp('^data:'+type+'/[a-z0-9.+-]+[;,]','i').test(s);
+    function normalize(p){
+      if(!p||p.format!=='talking-avatar'||!Array.isArray(p.quests))throw Error('Это не JSON-проект «Говорящий аватар».');
+      const d=defaultProject();for(const k of ['name','winAll','winHalf','lose'])if(typeof p[k]==='string')d[k]=p[k];
+      d.lang=p.lang==='en'?'en':'ru';d.accent=/^#[0-9a-f]{6}$/i.test(p.accent)?p.accent:d.accent;
+      d.timer=!!p.timer;d.minutes=Math.max(1,Math.min(30,Number(p.minutes)||5));
+      if(p.avatar&&!validData(p.avatar,'image'))throw Error('Недопустимый формат аватара.');d.avatar=p.avatar||d.avatar;
+      d.quests=p.quests.map((q,i)=>{if(!q||!['choice','text'].includes(q.type))throw Error('Неизвестный тип задания '+(i+1));for(const [k,type] of [['img','image'],['aud','audio']])if(q[k]&&!validData(q[k],type))throw Error('Неверный формат медиа в задании '+(i+1));return {type:q.type,q:String(q.q??''),a:String(q.a??''),opts:Array.isArray(q.opts)?q.opts.join('\n'):String(q.opts??''),img:q.img||null,aud:q.aud||null};});
+      return d;
     }
-
-    function mkInpGroup(label) {
-        const d = document.createElement('div'); d.className = 'q-input-group';
-        const l = document.createElement('span'); l.className = 'q-label'; l.innerText = label;
-        d.appendChild(l); return d;
+    const status=t=>$('save-status').textContent=t;
+    function invalidate(){revision++;lastCode='';$('output-code').value='';}
+    function changed(){invalidate();if(preview)updateIdle();clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),500);}
+    let dbPromise;
+    function database(){return dbPromise??=new Promise((resolve,reject)=>{const r=indexedDB.open('talking-avatar-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('projects');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+    async function save(manual){try{const db=await database();const snapshot=structuredClone(project);await new Promise((ok,no)=>{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(snapshot,'current');tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error);});if(manual)status('Проект сохранён в этом браузере. Для резервной копии скачайте JSON.');}catch(e){if(manual)status('Не удалось сохранить в браузере. Скачайте JSON.');}}
+    async function loadSaved(){try{const db=await database();let p=await new Promise((ok,no)=>{const r=db.transaction('projects').objectStore('projects').get('current');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});if(p&&revision===0){project=normalize(p);applyProject();status('Восстановлен последний проект.');}}catch{}}
+    function readFile(file){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file);});}
+    async function validateImage(src){await new Promise((ok,no)=>{let im=new Image();im.onload=ok;im.onerror=()=>no(Error('Изображение повреждено или не поддерживается.'));im.src=src;});}
+    async function validateAudio(src){await new Promise((ok,no)=>{let a=document.createElement('audio'),timer=setTimeout(()=>finish(false),12000);let finish=good=>{clearTimeout(timer);a.removeAttribute('src');a.load();good?ok():no(Error('Аудиофайл повреждён или не поддерживается.'));};a.addEventListener('loadedmetadata',()=>finish(true),{once:true});a.addEventListener('error',()=>finish(false),{once:true});a.preload='metadata';a.src=src;});}
+    async function media(file,target,key,type){if(!file)return;try{let src=await readFile(file);if(!validData(src,type))throw Error('Неподдерживаемый тип файла.');await (type==='image'?validateImage(src):validateAudio(src));if(target!==project&&!project.quests.includes(target))return;
+        target[key]=src;changed();renderQuestions();updateIdle();status('Файл загружен. GIF и прозрачность сохранены.');}catch(e){status(e.message||'Не удалось загрузить файл.');}}
+    function label(text,el){const g=document.createElement('label');g.className='q-input-group';g.style.display='block';const n=document.createElement('span');n.className='q-label';n.textContent=text;g.append(n,el);return g;}
+    function field(v,fn,multi=false){let el=document.createElement(multi?'textarea':'input');el.className='q-inp';el.value=v;el.oninput=()=>{fn(el.value);changed()};return el;}
+    function mini(t,fn){let b=document.createElement('button');b.type='button';b.textContent=t;b.className='q-del';b.style.background='var(--border)';b.onclick=fn;return b;}
+    function renderQuestions(){const host=$('quest-container'),scroll=host.scrollTop;host.replaceChildren();
+      project.quests.forEach((q,i)=>{const card=document.createElement('div');card.className='q-card';
+        const head=document.createElement('div');head.className='q-header';const badge=document.createElement('span');badge.className='q-type';badge.textContent=(i+1)+'. '+(q.type==='text'?'✍️ Ввод ответа':'🔘 Выбор ответа');head.append(badge);
+        const tools=document.createElement('div');tools.style.display='flex';tools.append(mini('↑',()=>move(i,-1)),mini('↓',()=>move(i,1)),mini('⧉',()=>{project.quests.splice(i+1,0,structuredClone(q));changed();renderQuestions()}),mini('×',()=>{project.quests.splice(i,1);changed();renderQuestions()}));head.append(tools);card.append(head);
+        const sel=document.createElement('select');sel.className='q-inp';sel.innerHTML='<option value="text">Ввод ответа</option><option value="choice">Выбор ответа</option>';sel.value=q.type;sel.onchange=()=>{q.type=sel.value;changed();renderQuestions()};card.append(label('Тип вопроса',sel),label('Текст вопроса',field(q.q,v=>q.q=v,true)));
+        const bar=document.createElement('div');bar.className='q-media-bar';for(const [key,type,title] of [['img','image','🖼 Фото / GIF'],['aud','audio','🎵 Аудио']]){let l=document.createElement('label');l.className='media-btn'+(q[key]?' active':'');l.textContent=title+(q[key]?' ✓':'');let f=document.createElement('input');f.type='file';f.accept=type+'/*';f.className='file-input';f.onchange=()=>media(f.files[0],q,key,type);l.append(f);bar.append(l);if(q[key])bar.append(mini('×',()=>{q[key]=null;changed();renderQuestions()}));}card.append(bar);
+        if(q.type==='choice')card.append(label('Варианты ответа (каждый с новой строки)',field(q.opts,v=>q.opts=v,true)));
+        card.append(label('Правильный ответ (точный текст; для дробей можно LaTeX)',field(q.a,v=>q.a=v)));host.append(card);
+      });host.scrollTop=scroll;
     }
-
-    window.addQuest = () => {
-        state.quests.push({ type: 'text', q: '', a: '', opts: '', img: null, aud: null });
-        renderQuests();
-    };
-
-    window.updateQuestMedia = (idx, type, file) => {
-        if(!file) return;
-        if(file.size > 2*1024*1024) { alert("Файл слишком большой (>2MB)"); return; }
-        const r = new FileReader();
-        r.onload = v => { state.quests[idx][type] = v.target.result; renderQuests(); };
-        r.readAsDataURL(file);
-    };
-
-    els.imgInp.onchange = e => {
-        const f = e.target.files[0];
-        if(f) {
-            const r = new FileReader();
-            r.onload = v => {
-                state.avatar = v.target.result;
-                els.prevRing.src = state.avatar;
-                els.prevHead.src = state.avatar;
-                els.label.innerText = texts[state.lang].done;
-                if(state.chatOpen) startSim();
-            };
-            r.readAsDataURL(f);
-        }
-    };
-    els.prevRing.src = state.avatar;
-    els.prevHead.src = state.avatar;
-
-    // --- PREVIEW LOGIC ---
-    function playPrevSound(type) {
-        let a;
-        if (type === 'click') a = els.auClick;
-        else if (type === 'ping') a = els.auPing;
-        else if (type === 'type') a = els.auType;
-        else if (type === 'correct') a = els.auCorrect;
-        else if (type === 'wrong') a = els.auWrong;
-        if(a) { a.currentTime = 0; a.play().catch(e=>{}); }
+    function move(i,d){const j=i+d;if(j<0||j>=project.quests.length)return;[project.quests[i],project.quests[j]]=[project.quests[j],project.quests[i]];changed();renderQuestions();}
+    window.addQuest=()=>{project.quests.push({type:'text',q:'',a:'',opts:'',img:null,aud:null});changed();renderQuestions();$('quest-container').scrollTop=$('quest-container').scrollHeight;};
+    function applyProject(){for(const [id,key] of [['inp-lang','lang'],['inp-name','name'],['inp-accent','accent'],['inp-timer-min','minutes'],['inp-win-all','winAll'],['inp-win-half','winHalf'],['inp-lose','lose']])$(id).value=project[key];$('inp-timer-on').checked=project.timer;renderQuestions();updateIdle();}
+    function updateIdle(){if(preview)preview.destroy();preview=null;const p=$('preview-box');p.querySelector('.avatar-ring').hidden=false;p.querySelector('.chat-window').classList.remove('open');$('prev-img-ring').src=project.avatar;$('prev-img-head').src=project.avatar;$('prev-name').textContent=project.name||texts[project.lang].wName;$('prev-in').placeholder=texts[project.lang].wPh;p.querySelector('.send-btn').style.background=project.accent;$('label-img').textContent=project.avatar===defBot?'📂 Загрузить аватар':'✅ Аватар загружен';$('prev-ring').onclick=()=>startPreview();}
+    window.changeLang=()=>{project.lang=$('inp-lang').value;changed();updateIdle();};
+    function dataFor(validate=true){let p=structuredClone(project);let qs=p.quests.map((q,i)=>{let opts=choices(q.opts);if(validate){if(!q.q.trim()&&!q.img&&!q.aud)throw Error('Заполните вопрос №'+(i+1));if(!q.a.trim())throw Error('Укажите правильный ответ в задании №'+(i+1));if(q.type==='choice'&&(opts.length<2||!opts.some(x=>x.trim().toLowerCase()===q.a.trim().toLowerCase())))throw Error('Проверьте варианты и правильный ответ в задании №'+(i+1));}return {...q,options:opts};});if(validate&&!qs.length)throw Error('Добавьте хотя бы одно задание.');let math=Object.create(null);for(let q of qs){compileMath(q.q,math);compileMath(q.a,math);q.options.forEach(o=>compileMath(o,math));}for(let s of [p.winAll,p.winHalf,p.lose,p.name])compileMath(s,math);return {...p,quests:qs,math,user:defUser,ui:{name:p.name||texts[p.lang].wName,placeholder:texts[p.lang].wPh,result:texts[p.lang].resText,timeout:p.lang==='en'?'Time is up!':'Время вышло!',correct:p.lang==='en'?'Correct':'Верно',incorrect:p.lang==='en'?'Incorrect':'Неверно',open:p.lang==='en'?'Open chat':'Открыть чат',close:p.lang==='en'?'Close chat':'Закрыть чат',send:p.lang==='en'?'Send answer':'Отправить ответ'},sounds:{click:sClick,ping:sPing,correct:sCorrect,wrong:sWrong}};}
+    // A single runtime powers both preview and exported games.
+    function mountGame(root,C){
+      const find=s=>root.querySelector(s),ring=find('.avatar-ring'),win=find('.chat-window'),logs=find('.chat-messages'),area=find('.chat-input-area'),input=find('.chat-input'),send=find('.send-btn'),timer=find('.timer-display'),close=find('.close-btn');
+      let current=0,correct=0,wrong=0,active=false,locked=false,opened=false,iv=null,pending=null,remaining=0,deadline=0,seq=0;let sounds={};
+      const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const rich=s=>{let str=String(s??''),re=/\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$|\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g,last=0,m,out='';while((m=re.exec(str))){let f=m[1]||m[2]||m[3]||m[4];out+=escape(str.slice(last,m.index)).replace(/\n/g,'<br>')+(Object.hasOwn(C.math,f)?C.math[f]:escape(m[0]));last=re.lastIndex;}return out+escape(str.slice(last)).replace(/\n/g,'<br>');};
+      function sound(k){try{const a=sounds[k]??=new Audio(C.sounds[k]);a.currentTime=0;a.play().catch(()=>{});}catch{}}
+      ring.querySelector('img').src=C.avatar;find('.header-avatar').src=C.avatar;find('.header-info span').innerHTML=rich(C.ui.name);root.style.setProperty('--accent',C.accent);send.style.background=C.accent;input.placeholder=C.ui.placeholder;ring.ariaLabel=C.ui.open;close.ariaLabel=C.ui.close;send.ariaLabel=C.ui.send;
+      function scroll(){logs.scrollTop=logs.scrollHeight;}
+      function message(role,txt,img,aud,ok){const d=document.createElement('div');d.className='message msg-'+role;const im=document.createElement('img');im.className='msg-avatar';im.src=role==='bot'?C.avatar:C.user;im.alt='';const cont=document.createElement('div');cont.className='bubble-cont';const b=document.createElement('div');b.className='bubble';b.innerHTML=rich(txt);if(role==='user'&&ok!=null){b.style.background=ok?'#168349':'#bd293e';b.setAttribute('aria-label',(ok?C.ui.correct:C.ui.incorrect)+': '+txt);}cont.append(b);
+      if(img){const md=document.createElement('div');md.className='chat-media';const i=document.createElement('img');i.src=img;i.alt='';i.onload=scroll;md.append(i);cont.append(md);}
+      if(aud){const a=document.createElement('audio');a.className='chat-audio';a.controls=true;a.preload='metadata';a.src=aud;cont.append(a);}d.append(im,cont);logs.append(d);scroll();}
+      function removeOptions(){logs.querySelectorAll('.opt-row').forEach(e=>e.remove());}
+      function disable(v){locked=v;input.disabled=v;send.disabled=v;}
+      function ask(){if(!active||!opened)return;pending=null;if(current>=C.quests.length){finish(true);return;}const q=C.quests[current];sound('ping');message('bot',q.q,q.img,q.aud);removeOptions();input.value='';disable(false);if(q.type==='choice'){area.style.display='none';const d=document.createElement('div');d.className='opt-row';for(let o of q.options){let b=document.createElement('button');b.className='opt-btn';b.innerHTML=rich(o);b.onclick=()=>answer(o);d.append(b);}logs.append(d);scroll();}else area.style.display='flex';}
+      function answer(v){if(!active||locked||!opened||current>=C.quests.length||!String(v).trim())return;
+        if(C.timer&&Date.now()>=deadline){finish(false);return;}disable(true);removeOptions();let ok=String(v).trim().toLowerCase()===C.quests[current].a.trim().toLowerCase();if(ok)correct++;else wrong++;sound(ok?'correct':'wrong');message('user',v,null,null,ok);current++;if(current===C.quests.length){finish(true);return;}const id=seq;pending=setTimeout(()=>{if(id===seq)ask();},600);}
+      function tick(){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');if(!remaining)finish(false);}
+      function finish(completed){if(!active)return;active=false;disable(true);clearInterval(iv);clearTimeout(pending);pending=null;area.style.display='none';removeOptions();let note=!completed?C.lose:correct===C.quests.length?C.winAll:correct>C.quests.length/2?C.winHalf:C.lose;message('bot',(completed?'':C.ui.timeout+'\n')+C.ui.result.replace('{c}',correct).replace('{w}',wrong)+'\n\n'+note);sound('ping');}
+      function start(){seq++;clearInterval(iv);clearTimeout(pending);pending=null;current=0;correct=0;wrong=0;active=true;logs.replaceChildren();timer.style.display=C.timer?'block':'none';if(C.timer){deadline=Date.now()+C.minutes*60000;tick();iv=setInterval(tick,250);}ask();}
+      function open(){if(opened)return;opened=true;ring.hidden=true;win.classList.add('open');sound('click');if(!active)start();else{if(C.timer){deadline=Date.now()+remaining*1000;tick();iv=setInterval(tick,250);}if(locked)ask();}}
+      function shut(){if(!opened)return;opened=false;win.classList.remove('open');ring.hidden=false;ring.focus();clearInterval(iv);clearTimeout(pending);pending=null;logs.querySelectorAll('audio').forEach(a=>a.pause());if(C.timer&&active)remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));}
+      function destroy(){seq++;active=false;opened=false;clearInterval(iv);clearTimeout(pending);logs.querySelectorAll('audio').forEach(a=>a.pause());for(const a of Object.values(sounds))a.pause();ring.onclick=null;close.onclick=null;send.onclick=null;input.onkeydown=null;win.classList.remove('open');ring.hidden=false;}
+      ring.onclick=open;close.onclick=shut;send.onclick=()=>answer(input.value);input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();answer(input.value);}};return {open,destroy};
     }
-
-    window.toggleChat = () => {
-        state.chatOpen = !state.chatOpen;
-        if(state.chatOpen) {
-            els.chatWin.classList.add('open');
-            playPrevSound('click');
-            startSim();
-        } else {
-            els.chatWin.classList.remove('open');
-            clearInterval(state.interval);
-        }
-    };
-
-    function startSim() {
-        els.msgs.innerHTML = '';
-        state.qIndex = 0;
-        state.correctAnswers = 0;
-        state.wrongAnswers = 0;
-        state.gameActive = true;
-        clearInterval(state.interval);
-        
-        if(els.tmrOn.checked) {
-            els.tmrDisplay.style.display = 'block';
-            state.timerVal = parseInt(els.tmrMin.value) * 60;
-            updTimerDisplay();
-            state.interval = setInterval(() => {
-                state.timerVal--;
-                updTimerDisplay();
-                if(state.timerVal <= 0) {
-                    clearInterval(state.interval);
-                    addMsg('bot', els.msgLose.value);
-                    state.gameActive = false;
-                    els.inpArea.style.display = 'none';
-                }
-            }, 1000);
-        } else {
-            els.tmrDisplay.style.display = 'none';
-        }
-        nextQ();
-    }
-
-    function updTimerDisplay() {
-        const m = Math.floor(state.timerVal/60), s = state.timerVal%60;
-        els.tmrDisplay.innerText = (m<10?'0'+m:m) + ":" + (s<10?'0'+s:s);
-    }
-
-    function nextQ() {
-        if(state.qIndex >= state.quests.length) {
-            clearInterval(state.interval);
-            let total = state.quests.length;
-            let finalNote = "";
-            if (state.correctAnswers === total) finalNote = els.msgWinAll.value;
-            else if (state.correctAnswers > total / 2) finalNote = els.msgWinHalf.value;
-            else finalNote = els.msgLose.value;
-
-            let resText = texts[state.lang].resText
-                .replace('{c}', state.correctAnswers)
-                .replace('{w}', state.wrongAnswers);
-
-            addMsg('bot', resText + "\n\n" + finalNote);
-            state.gameActive = false;
-            els.inpArea.style.display = 'none';
-            return;
-        }
-        
-        const q = state.quests[state.qIndex];
-        addMsg('bot', q.q, q.img, q.aud);
-        
-        if(q.type === 'choice') {
-            els.inpArea.style.display = 'none';
-            const div = document.createElement('div'); div.className='opt-row';
-            q.opts.split(',').forEach(o => {
-                const b = document.createElement('button'); b.className='opt-btn'; b.innerText = o.trim();
-                b.onclick = () => handleAns(o.trim());
-                div.appendChild(b);
-            });
-            els.msgs.appendChild(div);
-            els.msgs.scrollTop = els.msgs.scrollHeight;
-        } else {
-            els.inpArea.style.display = 'flex';
-        }
-    }
-
-    window.simSend = () => {
-        const v = els.userInp.value.trim();
-        if(!v) return;
-        handleAns(v);
-        els.userInp.value = '';
-    };
-
-    function handleAns(ans) {
-        if(!state.gameActive) return;
-        
-        const old = els.msgs.querySelectorAll('.opt-row');
-        old.forEach(b => b.remove());
-
-        const cor = state.quests[state.qIndex].a.trim().toLowerCase();
-        let isCorrect = (ans.toLowerCase() === cor);
-
-        if(isCorrect) {
-            state.correctAnswers++;
-            playPrevSound('correct');
-        } else {
-            state.wrongAnswers++;
-            playPrevSound('wrong');
-        }
-
-        addMsg('user', ans, null, null, isCorrect);
-        
-        state.qIndex++;
-        setTimeout(nextQ, 600);
-    }
-
-    function addMsg(role, txt, img, aud, isCorrect = null) {
-        if(role === 'bot') playPrevSound('ping');
-        const d = document.createElement('div'); d.className=`message msg-${role}`;
-        const im = document.createElement('img'); im.className='msg-avatar'; im.src = role==='bot'?state.avatar:defUser;
-        const cont = document.createElement('div'); cont.className = 'bubble-cont';
-        const b = document.createElement('div'); b.className='bubble';
-        
-        if(role === 'user') {
-            if (isCorrect === true) b.style.background = 'var(--success)';
-            else if (isCorrect === false) b.style.background = 'var(--danger)';
-            else b.style.background = els.accent.value;
-        }
-        b.innerText = txt;
-        cont.appendChild(b);
-
-        if(img) {
-            const md = document.createElement('div'); md.className='chat-media';
-            md.innerHTML = `<img src="${img}">`;
-            cont.appendChild(md);
-        }
-        if(aud) {
-            const ad = document.createElement('audio'); ad.className='chat-audio';
-            ad.controls=true; ad.src=aud;
-            cont.appendChild(ad);
-        }
-
-        d.appendChild(im); d.appendChild(cont);
-        if(role==='user') d.insertBefore(cont, im);
-        els.msgs.appendChild(d);
-        els.msgs.scrollTop = els.msgs.scrollHeight;
-    }
-
-    els.accent.oninput = () => document.querySelector('.send-btn').style.background = els.accent.value;
-    
-    // --- GENERATOR ---
-    els.copy.onclick = () => {
-        const code = generateCode();
-        els.code.value = code; els.code.select();
-        document.execCommand('copy');
-        els.copy.innerText = texts[state.lang].copied;
-        setTimeout(() => els.copy.innerText = texts[state.lang].btn, 2000);
-    };
-
-    function generateCode() {
-        const uid = "quiz-" + Math.random().toString(36).substr(2,6);
-        const t = texts[state.lang];
-        const data = {
-            av: state.avatar, us: defUser, col: els.accent.value,
-            qs: state.quests, tmr: els.tmrOn.checked,
-            time: parseInt(els.tmrMin.value) * 60,
-            winAll: els.msgWinAll.value, winHalf: els.msgWinHalf.value, lose: els.msgLose.value,
-            resTxt: t.resText,
-            sClick: sClick, sPing: sPing, sType: sType, sCorrect: sCorrect, sWrong: sWrong,
-            uiName: t.wName, uiPh: t.wPh
-        };
-
-        return `
-<!DOCTYPE html>
-<html style="height:100%">
-<head><meta charset="utf-8"></head>
-<body style="margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;font-family:sans-serif;">
-<style>
-* { box-sizing: border-box; }
-#${uid} { width:100%; height:100%; display:flex; justify-content:center; align-items:center; position:relative; }
-#${uid} .ring { width:90px; height:90px; border-radius:50%; background:#1E1234; border:3px solid rgba(255,255,255,0.3); cursor:pointer; display:flex; justify-content:center; align-items:center; box-shadow:0 5px 15px rgba(0,0,0,0.4); transition:0.3s; z-index:1; }
-#${uid} .ring:hover { transform:scale(1.05); }
-#${uid} .ring img { width:90%; height:90%; border-radius:50%; object-fit:cover; }
-
-#${uid} .win { position:absolute; width:98%; height:98%; background:#120C1C; border-radius:15px; border:1px solid #3A2E59; display:flex; flex-direction:column; box-shadow:0 10px 30px rgba(0,0,0,0.6); opacity:0; pointer-events:none; transform:scale(0.9); transition:0.3s; z-index:2; color:#fff; }
-#${uid} .win.show { opacity:1; pointer-events:all; transform:scale(1); }
-
-#${uid} .head { padding:10px; background:rgba(255,255,255,0.05); border-bottom:1px solid #3A2E59; display:flex; justify-content:space-between; align-items:center; }
-#${uid} .prof { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:bold; }
-#${uid} .prof img { width:30px; height:30px; border-radius:50%; object-fit:cover; }
-#${uid} .tmr { font-family:monospace; background:#000; padding:2px 6px; border-radius:4px; color:${data.col}; display:${data.tmr ? 'block' : 'none'}; }
-#${uid} .cls { background:none; border:none; color:#888; font-size:20px; cursor:pointer; }
-
-#${uid} .logs { flex:1; padding:10px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; scrollbar-width:thin; min-height:0; }
-#${uid} .row { display:flex; gap:6px; max-width:90%; align-items:flex-end; font-size:13px; line-height:1.4; }
-#${uid} .bot { align-self:flex-start; }
-#${uid} .usr { align-self:flex-end; flex-direction:row-reverse; }
-#${uid} .av { width:24px; height:24px; border-radius:50%; object-fit:cover; flex-shrink:0; }
-#${uid} .cnt { display:flex; flex-direction:column; gap:4px; max-width:100%; }
-#${uid} .txt { padding:8px 12px; border-radius:15px; word-wrap:break-word; white-space:pre-wrap; }
-#${uid} .bot .txt { background:rgba(255,255,255,0.1); border-bottom-left-radius:2px; }
-#${uid} .usr .txt { background:${data.col}; color:#fff; border-bottom-right-radius:2px; transition: background 0.2s; }
-
-#${uid} .med { border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,0.2); margin-top:4px; max-width:200px; width:100%; }
-#${uid} .med img { width:100%; height:auto; max-height:150px; object-fit:contain; display:block; background:#000; }
-#${uid} audio { width:100%; max-width:200px; height:30px; margin-top:4px; }
-
-#${uid} .opts { display:flex; flex-wrap:wrap; gap:6px; margin-left:34px; margin-top:-5px; }
-#${uid} .btn-o { background:transparent; border:1px solid ${data.col}; color:white; padding:6px 12px; border-radius:15px; cursor:pointer; font-size:12px; }
-#${uid} .btn-o:hover { background:${data.col}; }
-
-#${uid} .inp { padding:8px; background:rgba(0,0,0,0.2); border-top:1px solid #3A2E59; display:flex; gap:6px; flex-shrink:0; }
-#${uid} input { flex:1; background:#0b0711; border:1px solid #3A2E59; border-radius:20px; padding:8px 12px; color:#fff; outline:none; }
-#${uid} .snd { width:34px; height:34px; border-radius:50%; background:${data.col}; border:none; color:#fff; cursor:pointer; display:flex; justify-content:center; align-items:center; }
-#${uid} .snd svg { width:16px; fill:white; margin-left:2px; }
-</style>
-
-<div id="${uid}">
-    <div class="ring" id="r-${uid}"><img src="${data.av}"></div>
-    <div class="win" id="w-${uid}">
-        <div class="head">
-            <div class="prof"><img src="${data.av}"><span>${data.uiName}</span></div>
-            <div class="tmr" id="t-${uid}">00:00</div>
-            <button class="cls" id="c-${uid}">×</button>
-        </div>
-        <div class="logs" id="l-${uid}"></div>
-        <div class="inp" id="ia-${uid}">
-            <input type="text" id="i-${uid}" placeholder="${data.uiPh}">
-            <button class="snd" id="s-${uid}"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
-        </div>
-    </div>
-    <audio id="sC-${uid}" src="${data.sClick}"></audio>
-    <audio id="sP-${uid}" src="${data.sPing}"></audio>
-    <audio id="sT-${uid}" src="${data.sType}"></audio>
-    <audio id="sY-${uid}" src="${data.sCorrect}"></audio>
-    <audio id="sN-${uid}" src="${data.sWrong}"></audio>
-</div>
-
-<script>
-(function(){
-    var C = ${JSON.stringify(data)};
-    var r=document.getElementById('r-${uid}'), w=document.getElementById('w-${uid}'), c=document.getElementById('c-${uid}');
-    var l=document.getElementById('l-${uid}'), ia=document.getElementById('ia-${uid}'), i=document.getElementById('i-${uid}');
-    var s=document.getElementById('s-${uid}'), td=document.getElementById('t-${uid}');
-    var aC=document.getElementById('sC-${uid}'), aP=document.getElementById('sP-${uid}'), aT=document.getElementById('sT-${uid}');
-    var aY=document.getElementById('sY-${uid}'), aN=document.getElementById('sN-${uid}');
-    
-    var idx=0, act=false, iv=null, rem=0, corCnt=0, wrCnt=0;
-
-    r.onclick = function(){ w.classList.add('show'); r.style.opacity='0'; r.style.pointerEvents='none'; snd('click'); if(!act) start(); };
-    c.onclick = function(){ w.classList.remove('show'); r.style.opacity='1'; r.style.pointerEvents='all'; clearInterval(iv); };
-    
-    function snd(t){ 
-        var x;
-        if(t==='click') x=aC; else if(t==='ping') x=aP; else if(t==='type') x=aT;
-        else if(t==='correct') x=aY; else if(t==='wrong') x=aN;
-        if(x){ x.currentTime=0; x.play().catch(function(){}); }
-    }
-
-    function add(who, txt, img, aud, isCor) {
-        var d=document.createElement('div'); d.className='row '+who;
-        var im=document.createElement('img'); im.className='av'; im.src=who==='bot'?C.av:C.us;
-        var cnt=document.createElement('div'); cnt.className='cnt';
-        
-        var t=document.createElement('div'); t.className='txt'; 
-        t.innerText=txt;
-        if(who==='usr'){
-            if(isCor===true) t.style.background='#2ecc71';
-            else if(isCor===false) t.style.background='#ff4757';
-        }
-        cnt.appendChild(t);
-
-        if(img) { var md=document.createElement('div'); md.className='med'; md.innerHTML='<img src="'+img+'">'; cnt.appendChild(md); }
-        if(aud) { var ad=document.createElement('audio'); ad.controls=true; ad.src=aud; cnt.appendChild(ad); }
-
-        d.appendChild(im); d.appendChild(cnt); if(who==='usr') d.insertBefore(cnt, im);
-        l.appendChild(d); l.scrollTop=l.scrollHeight;
-    }
-
-    function start() {
-        idx=0; corCnt=0; wrCnt=0; act=true; l.innerHTML='';
-        if(C.tmr) { rem=C.time; updT(); iv=setInterval(function(){ rem--; updT(); if(rem<=0) end(false); }, 1000); }
-        ask();
-    }
-    
-    function updT() { var m=Math.floor(rem/60), sec=rem%60; td.innerText=(m<10?'0'+m:m)+':'+(sec<10?'0'+sec:sec); }
-
-    function ask() {
-        if(idx>=C.qs.length) { end(true); return; }
-        var q=C.qs[idx];
-        snd('ping'); add('bot', q.q, q.img, q.aud);
-        
-        var oo=l.querySelectorAll('.opts'); for(var k=0;k<oo.length;k++) oo[k].remove();
-
-        if(q.type==='choice') {
-            ia.style.display='none';
-            var d=document.createElement('div'); d.className='opts';
-            var ops=q.opts.split(',');
-            for(var x=0;x<ops.length;x++) {
-                var b=document.createElement('button'); b.className='btn-o'; b.innerText=ops[x].trim();
-                (function(v){ b.onclick=function(){ ans(v); } })(ops[x].trim());
-                d.appendChild(b);
-            }
-            l.appendChild(d); l.scrollTop=l.scrollHeight;
-        } else {
-            ia.style.display='flex';
-        }
-    }
-
-    function ans(v) {
-        if(!act) return;
-        var cor = C.qs[idx].a.trim().toLowerCase();
-        var isCor = (v.toLowerCase()===cor);
-        
-        if(isCor) { corCnt++; snd('correct'); } else { wrCnt++; snd('wrong'); }
-        add('usr', v, null, null, isCor);
-        
-        var oo=l.querySelectorAll('.opts'); for(var k=0;k<oo.length;k++) oo[k].remove();
-        
-        idx++; 
-        setTimeout(ask, 600);
-    }
-
-    function end(completed) {
-        act=false; clearInterval(iv); ia.style.display='none';
-        var oo=l.querySelectorAll('.opts'); for(var k=0;k<oo.length;k++) oo[k].remove();
-        snd('ping');
-        
-        if(completed) {
-            var total = C.qs.length;
-            var note = "";
-            if(corCnt === total) note = C.winAll;
-            else if(corCnt > total / 2) note = C.winHalf;
-            else note = C.lose;
-            
-            var res = C.resTxt.replace('{c}', corCnt).replace('{w}', wrCnt);
-            add('bot', res + "\\n\\n" + note);
-        } else {
-            add('bot', C.lose);
-        }
-    }
-
-    s.onclick=function(){ var v=i.value.trim(); if(v){ i.value=''; ans(v); } };
-    i.onkeypress=function(e){ if(e.key==='Enter') s.onclick(); };
-
-})();
-<\/script>
-</body>
-</html>`;
-    }
-
-    // Init
-    changeLang();
+    function startPreview(){try{preview=mountGame($('preview-box'),dataFor());preview.open();}catch(e){status(e.message);}}
+    const appStyle=document.querySelector('style').textContent;
+    const markup=document.querySelector('.widget-wrapper').outerHTML.replace(/\s+id="[^"]+"/g,'');
+    function makeHTML(){const data=dataFor();const css=appStyle+'\nhtml,body{margin:0;padding:0;width:100%;height:100%;min-height:0;background:transparent;overflow:hidden}body{display:block;color:#EAE2FF;font-family:Arial,sans-serif}.widget-wrapper{width:100%;height:100%;overflow:hidden}.chat-window{width:98%;height:98%}.chat-messages{overscroll-behavior:contain}.chat-header{flex-shrink:0}.avatar-ring{max-width:95%;max-height:95%}.opt-row{margin-left:30px}.avatar-ring[hidden]{display:none}';
+    return '<!doctype html><html lang="'+data.lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Гальмиз Мария Александровна"><title>Говорящий аватар</title><style>'+css+'</style></head><body>'+markup+'<script>(' + mountGame.toString() + ')(document.querySelector(".widget-wrapper"),'+JSON.stringify(data).replace(/</g,'\\u003c')+');<\/script></body></html>';}
+    function bytes64(arr){let s='';for(let i=0;i<arr.length;i+=0x6000)s+=String.fromCharCode(...arr.subarray(i,i+0x6000));return btoa(s);}
+    async function genCode(compact){let html=makeHTML(),doc=html;if(compact){if(!globalThis.CompressionStream)throw Error('В этом браузере сжатие недоступно. Используйте обычный код или Chrome.');let z=new Uint8Array(await new Response(new Blob([html]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());doc='<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style><script>(async()=>{try{let b=Uint8Array.from(atob("'+bytes64(z)+'"),c=>c.charCodeAt(0)),h=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text();document.open();document.write(h);document.close()}catch(e){document.body.textContent="Не удалось распаковать игру / Unable to open game"}})()<\/script>';}return '<iframe title="Говорящий аватар" style="border:0;width:100%;height:100%;display:block;background:transparent" allow="autoplay" srcdoc="'+esc(doc)+'"></iframe>';}
+    function download(filename,value,type){const url=URL.createObjectURL(new Blob([value],{type})),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+    async function copyCode(compact){const rev=revision;try{let code=await genCode(compact);if(rev!==revision){status('Проект изменился. Повторите создание кода.');return;}lastCode=code;compactMode=compact;$('output-code').value=code;let ok=false;try{await navigator.clipboard.writeText(code);ok=true;}catch{$('output-code').focus();$('output-code').select();try{ok=document.execCommand('copy');}catch{}}status((ok?'Код скопирован.':'Код готов. Выделите и скопируйте его вручную.')+' Размер: '+(new Blob([code]).size/1024).toFixed(1)+' КБ.');}catch(e){status(e.message);}}
+    $('btn-copy').onclick=()=>copyCode(false);$('btn-light').onclick=()=>copyCode(true);$('btn-code-file').onclick=async()=>{try{const rev=revision,code=lastCode||await genCode(compactMode);if(rev!==revision)throw Error('Проект изменился. Повторите скачивание.');download('Govorjashchij-avatar-Genially.txt',code,'text/plain;charset=utf-8');status('Код скачан.');}catch(e){status(e.message);}};
+    $('btn-html').onclick=()=>{try{download('Govorjashchij-avatar.html',makeHTML(),'text/html;charset=utf-8');status('HTML готов к запуску без интернета.');}catch(e){status(e.message);}};
+    $('btn-save').onclick=()=>save(true);$('btn-download-project').onclick=()=>{download('Govorjashchij-avatar.json',JSON.stringify(project,null,2),'application/json');status('JSON-проект скачан.');};
+    $('btn-load').onclick=()=>$('project-file').click();$('project-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const p=normalize(JSON.parse(await f.text()));await Promise.all([validateImage(p.avatar),...p.quests.flatMap(q=>[q.img?validateImage(q.img):null,q.aud?validateAudio(q.aud):null].filter(Boolean))]);project=p;changed();applyProject();status('Проект загружен.');}catch(e){status('Проект не загружен: '+e.message);}};
+    $('btn-reset').onclick=()=>{if(confirm('Создать новый проект? Сначала скачайте JSON, если нужно сохранить текущий.')){project=defaultProject();changed();applyProject();status('Создан новый проект.');}};
+    $('inp-img').onchange=e=>{media(e.target.files[0],project,'avatar','image');e.target.value='';};
+    for(const [id,key] of [['inp-name','name'],['inp-accent','accent'],['inp-timer-min','minutes'],['inp-win-all','winAll'],['inp-win-half','winHalf'],['inp-lose','lose']])$(id).oninput=()=>{project[key]=key==='minutes'?Math.max(1,Math.min(30,Number($(id).value)||5)):$(id).value;changed();if(['name','accent'].includes(key)&&!preview)updateIdle();};
+    $('inp-timer-on').onchange=()=>{project.timer=$('inp-timer-on').checked;changed();};
+    window.__avatar={getProject:()=>structuredClone(project),makeHTML,genCode,save,normalize};
+    applyProject();loadSaved();
 </script>
-</body>
-</html>
+</body></html>
