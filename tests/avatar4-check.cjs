@@ -1,7 +1,7 @@
 
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 (async()=>{let server=http.createServer((req,res)=>{let file=path.join(process.cwd(),req.url==='/'?'index.html':req.url.split('?')[0]);if(!fs.existsSync(file)){res.writeHead(404);res.end();return;}res.setHeader('content-type',file.endsWith('.js')?'application/javascript':'text/html;charset=utf-8');res.end(fs.readFileSync(file));});await new Promise(r=>server.listen(8765,'127.0.0.1',r));
-let b=await chromium.launch({headless:true}),p=await b.newPage({viewport:{width:1440,height:900}}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
+let b=await chromium.launch({headless:true,channel:'chrome'}),p=await b.newPage({viewport:{width:1440,height:900}}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
 try{
 await p.goto('http://127.0.0.1:8765');await p.waitForFunction(()=>window.__avatar);
 await p.locator('#btn-preview').click();await p.locator('#prev-in').fill('4');await p.locator('#prev-in').press('Enter');await p.getByRole('button',{name:'Париж',exact:true}).click();await p.waitForFunction(()=>document.querySelector('#prev-msgs').innerText.includes('Верно: 2'));
