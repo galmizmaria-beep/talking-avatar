@@ -111,114 +111,87 @@
         .body-preview {width:100%;height:100%;margin:0;padding:0;overflow:hidden}
         @media(max-width:600px){#editor-container{padding:10px}.editor-layout{gap:12px}#preview-box{height:500px}.col{min-width:100%}}
         textarea.code-output { width: 100%; height: 70px; background: #0b0711; border: 1px solid var(--border); color: #888; border-radius: 8px; padding: 10px; resize: none; font-size:10px; margin-top: 10px; }
-    </style>
+    /* Studio layout and shared game theme */
+:root{--surface:#201a30;--border:#433653;--text:#f2ecff;--primary:#c6a7ff;--bg:#14101e;--accent:#f72585;--input-bg:#171222}
+html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;background:#100d17;font-family:Arial,sans-serif}
+#editor-container{width:100%;height:100dvh;max-width:none;padding:0;border:0;border-radius:0;box-shadow:none;background:radial-gradient(ellipse at 70% 0,#35254b 0,transparent 58%),#14101e;display:flex;flex-direction:column;overflow:hidden}
+.studio-head{height:65px;flex-shrink:0;display:flex;gap:12px;align-items:center;padding:0 20px;border-bottom:1px solid #5b486c;background:#1f182d}
+.brand-icon{width:42px;height:42px;display:grid;place-items:center;background:linear-gradient(145deg,#b182ff,#d44e9f);border-radius:13px;font-size:26px;color:white}
+.studio-head h1{font-size:20px;text-shadow:none;margin:0;text-align:left}.studio-head h1 small{font-size:11px;color:#c6a7ff}.studio-head p{font-size:11px;margin:5px 0;color:#baa9cc}
+.live-pill{margin-left:auto;font-size:11px;color:#bda4ef;font-weight:bold;letter-spacing:1px}
+.studio-grid{flex:1;min-height:0;display:grid;grid-template-columns: minmax(295px,340px) minmax(0,1fr)}
+.settings{display:flex;flex-direction:column;min-height:0;background:#20192c;border-right:1px solid #544262}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:13px;border-bottom:1px solid #433653}
+.tabs button,.tool-btn{border:1px solid #514064;background:#292039;border-radius:9px;color:#f2ebff;font-size:12px;font-weight:600;cursor:pointer;padding:10px 8px;white-space:nowrap;transition:.15s}
+.tabs button.selected,.tool-btn.primary{background:linear-gradient(125deg,#7447b2,#a64891);border-color:#ad86dd;color:white}
+.tabs button:hover,.tool-btn:hover{border-color:#be9ced;background:#49365e}
+.panel-scroll{padding:15px;min-height:0;overflow:auto;flex:1;scrollbar-width:thin}
+.panel-scroll h2{font-size:17px;margin:3px 0 15px;color:#f2eaff}.panel-scroll .q-label{font-size:12px;color:#c6bbd5;margin-bottom:5px}
+.panel-scroll .q-input-group{margin-bottom:13px}.panel-scroll textarea{font-family:inherit}.panel-scroll input,.panel-scroll select,.panel-scroll textarea{border-radius:8px;max-width:100%}.q-card{background:#282037;padding:12px;border-color:#554363}.q-header{gap:4px}.q-type{background:#563775;white-space:normal}.q-card .q-inp{background:#181220}
+#quest-container{max-height:none;overflow:visible;padding:0;border:0;background:none}.q-del{flex-shrink:0}.author{margin:0;padding:10px;font-size:10px;line-height:1.55;border-top:1px solid #433653;background:#1b1525}
+.hero-card{border:1px solid #59456d;border-radius:12px;padding:11px;margin:0 0 12px;background:#282037}.hero-card img{width:50px;height:50px;border-radius:50%;object-fit:contain;background:#171222}.hero-card .row{justify-content:space-between}
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.media-grid .media-btn{min-height:40px;text-align:center}.range-row{display:flex;align-items:center;gap:10px}.range-row input{flex:1;accent-color:#b783fa}.range-row output{font-size:12px;min-width:40px;text-align:right}
+.preview-main{min-width:0;min-height:0;display:flex;flex-direction:column;padding:15px 19px;gap:9px;overflow:hidden}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.preview-head strong{display:block;font-size:19px;color:#fff}.preview-head span{display:block;color:#b9aaca;font-size:12px;margin-top:3px}
+.preview-modes,.toolbar{display:flex;flex-wrap:wrap;gap:7px}.toolbar{background:#251c33;border:1px solid #554363;border-radius:12px;padding:8px}
+.status{min-height:17px;font-size:12px;padding:0 3px;color:#c7b5ee}.stage-surround{display:flex;align-items:center;justify-content:center;flex:1;min-height:160px;min-width:0;overflow:hidden;border:1px solid #59466f;border-radius:16px;background-color:#21182c;background-image:radial-gradient(#5b456c 1px,transparent 1px);background-size:16px 16px;padding:12px}
+#preview-box{flex:1;margin:auto;max-width:100%;height:100%;border:0;border-radius:12px;background:transparent;overflow:hidden;min-height:0}.stage-surround.phone #preview-box{flex:none;width:min(390px,100%);height:100%;max-height:844px}
+.export-code{flex:none;border:1px solid #49385d;border-radius:9px;padding:7px 10px;background:#251c33}.export-code summary{cursor:pointer;font-size:12px;color:#d9c7f7}.export-code textarea{height:60px;margin-top:6px}
+.widget-wrapper{--ring-size:90px;--head-size:36px;--msg-size:32px;--game-font:Arial,sans-serif;--game-size:17px;--chat-color:#120c1c;--chat-ink:#f2ecff;--bot-color:#2d253e;--bot-ink:#ffffff;--user-color:#f72585;--user-ink:#ffffff;--button-color:#a450f3;--button-ink:#fff;--bubble-alpha:1;font-family:var(--game-font);color:var(--chat-ink);overflow:hidden}
+.avatar-ring{width:min(var(--ring-size),95%);height:min(var(--ring-size),95%);background:var(--chat-color);border-color:var(--button-color)}
+.avatar-ring img{object-fit:contain}
+.chat-window{background:var(--chat-color);color:var(--chat-ink);border-color:var(--button-color);width:98%;height:98%;border-radius:16px;overflow:hidden}
+.chat-header{gap:8px;flex-shrink:0;min-height:56px}.header-info{min-width:0;flex:1;font-size:var(--game-size);overflow:hidden}.header-info span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.header-avatar{width:var(--head-size);height:var(--head-size);object-fit:contain;flex-shrink:0}
+.game-progress{font-size:12px;white-space:nowrap;color:var(--chat-ink)}.chat-messages{gap:18px;padding:clamp(12px,3%,30px);overscroll-behavior:contain}
+.msg-avatar{width:var(--msg-size);height:var(--msg-size);object-fit:contain}.message{max-width:94%}.bubble{font-size:var(--game-size);line-height:1.5;border-radius:15px;padding:11px 15px}.msg-bot .bubble{background:var(--bot-color);color:var(--bot-ink);background:color-mix(in srgb,var(--bot-color) calc(var(--bubble-alpha)*100%),transparent)}.msg-user .bubble{background:var(--user-color);color:var(--user-ink);background:color-mix(in srgb,var(--user-color) calc(var(--bubble-alpha)*100%),transparent)}
+.chat-media{max-width:min(360px,100%)}.chat-media img{max-height:240px}.chat-audio{width:min(300px,100%);height:40px}
+.opt-row{margin-left:calc(var(--msg-size) + 8px);gap:8px;flex-direction:column;align-items:stretch;max-width:calc(100% - var(--msg-size) - 8px)}
+.opt-btn,.game-btn{font-family:var(--game-font);background:transparent;color:var(--chat-ink);border:1px solid var(--button-color);border-radius:9px;padding:9px 13px;font-size:calc(var(--game-size)*.9);cursor:pointer;line-height:1.4;text-align:left;overflow-wrap:anywhere;white-space:normal}
+.opt-btn:hover,.opt-btn.selected,.game-btn{background:var(--button-color);color:var(--button-ink)}.game-btn{text-align:center}.game-btn:disabled{opacity:.5;cursor:default}
+.answer-controls,.choice-pool,.chosen-order{display:flex;flex-wrap:wrap;gap:7px}.choice-pool .opt-btn,.chosen-order .opt-btn{flex:0 1 auto}.chosen-order{padding:8px;min-height:45px;border:1px dashed var(--button-color);border-radius:8px}.task-instruction{font-size:calc(var(--game-size)*.8);opacity:.85}
+.match-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:center}.match-row .opt-btn{text-align:center}.match-left{overflow-wrap:anywhere;padding:7px}.match-choices{display:flex;gap:7px;flex-wrap:wrap}
+.chat-input{font-family:var(--game-font);font-size:var(--game-size);color:var(--chat-ink);background:transparent;border-color:var(--button-color)}.send-btn{background:var(--button-color);color:var(--button-ink);flex-shrink:0}.send-btn svg{fill:currentColor}
+.hero-picker{display:flex;justify-content:center;align-content:center;gap:12px;flex-wrap:wrap;width:94%;max-height:90%;overflow:auto}.hero-picker button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:100px;border:1px solid var(--button-color);border-radius:12px;padding:10px;background:var(--chat-color);color:var(--chat-ink);font:inherit;cursor:pointer}.hero-picker img{width:min(var(--ring-size),125px);height:min(var(--ring-size),125px);object-fit:contain}.hero-picker[hidden]{display:none}
+@media(max-width:850px){#editor-container{height:auto;min-height:100dvh;overflow:visible}.studio-grid{display:flex;flex-direction:column;gap:0}.settings{max-height:54vh;min-height:330px;border-right:0;border-bottom:1px solid #554363}.preview-main{min-height:640px;height:85vh;padding:10px}.studio-head{padding:0 12px}.studio-head h1{font-size:16px}.live-pill{display:none}.stage-surround{min-height:320px}.preview-head strong{font-size:16px}.toolbar .tool-btn{padding:8px 6px;font-size:11px}.game-progress{font-size:10px}.chat-messages{padding:11px}.chat-header{padding:8px}.header-info{font-size:14px}.bubble{padding:8px 10px}.opt-row{margin-left:12px}}
+
+</style>
 </head>
 <body>
 
 <div id="editor-container">
-    <h1 id="ui-title">Говорящий аватар: Конструктор Квиза</h1>
-    <div class="editor-layout">
-        
-        <!-- EDITOR -->
-        <div class="col">
-            <span class="section-title" id="sec-1">1. Язык игры и аватар</span>
-            <div class="row">
-                <select id="inp-lang" style="flex:1;min-width:0" onchange="changeLang()">
-                    <option value="ru">🇷🇺 Русский</option>
-                    <option value="en">🇬🇧 English</option>
-                </select>
-                <div style="flex:0 0 94px; display:flex; align-items:center; gap:5px;">
-                    <span style="font-size:0.8rem" id="lbl-color">Цвет:</span>
-                    <input type="color" id="inp-accent" value="#F72585" style="width:48px;flex-shrink:0;">
-                </div>
-            </div>
-            <label class="custom-file">
-                <span id="label-img">📂 Загрузить Аватар</span>
-                <input type="file" id="inp-img" accept="image/*" class="file-input">
-            </label>
-
-            <div class="q-input-group"><label class="q-label" for="inp-name">Имя аватара (необязательно)</label><input id="inp-name" type="text" placeholder="Аватар"></div>
-            <span class="section-title" id="sec-2">2. Таймер</span>
-            <div class="row">
-                <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
-                    <input type="checkbox" id="inp-timer-on"> <span id="lbl-timer">Включить</span>
-                </label>
-                <input type="number" id="inp-timer-min" value="5" min="1" max="30" style="width:70px">
-                <span style="font-size:0.8rem" id="lbl-min">мин.</span>
-            </div>
-
-            <span class="section-title" id="sec-3">3. Вопросы</span>
-            <p class="notice math-note">Формулы LaTeX: <code> $x^2$ </code>, <code> $\frac{1}{2}$ </code>, <code> $\sqrt{16}$ </code>. Используйте $…$ для формул, а варианты ответа вводите по одному на строке.</p><div id="quest-container"></div>
-            <button class="add-btn" id="btn-add" onclick="addQuest()">+ Добавить вопрос</button>
-        </div>
-
-        <div class="col">
-            <span class="section-title" id="sec-4">4. Финал</span>
-            <div class="q-input-group">
-                <span class="q-label" id="lbl-win-all">Все верно (100%):</span>
-                <input type="text" id="inp-win-all" value="Ты просто гений!">
-            </div>
-            <div class="q-input-group">
-                <span class="q-label" id="lbl-win-half">Больше половины (>50%):</span>
-                <input type="text" id="inp-win-half" value="Молодец! Но можно лучше!">
-            </div>
-            <div class="q-input-group">
-                <span class="q-label" id="lbl-lose">Меньше половины (<=50%):</span>
-                <input type="text" id="inp-lose" value="Упс... попробуй еще раз!">
-            </div>
-
-            <span class="section-title">5. Проект и экспорт</span>
-            <div class="actions">
-                <button id="btn-save" class="btn">💾 Сохранить проект</button>
-                <button id="btn-download-project" class="btn secondary">⬇ Скачать JSON</button>
-                <button id="btn-load" class="btn secondary">📂 Загрузить JSON</button>
-                <button id="btn-html" class="btn">⬇ Скачать HTML</button>
-                <button id="btn-copy" class="btn">Скопировать код</button>
-                <button id="btn-light" class="btn">Облегчить код</button>
-                <button id="btn-code-file" class="btn secondary">⬇ Скачать код</button>
-                <button id="btn-reset" class="btn secondary">Новый проект</button>
-            </div>
-            <input id="project-file" type="file" accept=".json,application/json" hidden>
-            <p class="notice">JSON — для дальнейшего редактирования. HTML — готовая игра, работает без интернета. «Облегчить код» создаёт компактный iframe для Genially.</p>
-            <div id="save-status" class="status" role="status" aria-live="polite"></div>
-            <textarea id="output-code" class="code-output" readonly placeholder="Здесь появится готовый код..."></textarea>
-            
-            <p style="font-size: 0.8rem; color: #888; text-align: center; margin-top:10px;">
-                В Genially: Вставка → Другое → вставьте код.
-                Размер окна адаптируется к размеру вставленного блока.
-            </p>
-        </div>
-
-        <!-- PREVIEW -->
-        <div class="col" style="flex: 1.5;">
-            <div id="preview-box">
-                <div class="widget-wrapper">
-                    <button type="button" class="avatar-ring" id="prev-ring" aria-label="Открыть чат">
-                        <img id="prev-img-ring" alt="">
-                    </button>
-                    <div class="chat-window" id="prev-chat">
-                        <div class="chat-header">
-                            <div class="header-info">
-                                <img id="prev-img-head" class="header-avatar" alt="">
-                                <span id="prev-name">Аватар</span>
-                            </div>
-                            <div id="prev-timer" class="timer-display">00:00</div>
-                            <button class="close-btn" aria-label="Закрыть чат">×</button>
-                        </div>
-                        <div class="chat-messages" id="prev-msgs"></div>
-                        <div class="chat-input-area" id="prev-input-area">
-                            <input type="text" class="chat-input" id="prev-in" placeholder="Ваш ответ...">
-                            <button class="send-btn" aria-label="Отправить ответ"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <p id="preview-hint" style="text-align:center; color:#888; font-size:0.8rem; margin-top:5px;">Нажмите на круг, чтобы проверить.</p>
-        </div>
-
-    </div>
-    <footer class="author">© Креативные уроки. Все права защищены, принадлежат Гальмиз Марии Александровне. · Версия 2.0</footer>
+<header class="studio-head"><div class="brand-icon">◈</div><div><h1>Говорящий аватар <small>3.0</small></h1><p>Креативные уроки · студия интерактивных диалогов</p></div><span class="live-pill">● РЕДАКТОР</span></header>
+<div class="studio-grid">
+<aside class="settings">
+<nav class="tabs" aria-label="Разделы редактора">
+<button data-tab="project" class="selected">Проект</button><button data-tab="heroes">Аватары</button><button data-tab="questions">Задания</button><button data-tab="design">Дизайн</button><button data-tab="rules">Правила</button><button data-tab="final">Финал</button>
+</nav>
+<div class="panel-scroll">
+<section data-panel="project"><h2>Проект</h2><p class="notice">Создайте разговор, в котором ученик отвечает герою в чате.</p><div id="project-settings"></div></section>
+<section data-panel="heroes" hidden><h2>Собеседники</h2><p class="notice">Загрузите отдельные PNG или GIF для четырёх состояний. При отсутствии реакции используется основное изображение.</p><div id="heroes-list"></div><button id="add-hero" class="add-btn">+ Добавить аватар</button></section>
+<section data-panel="questions" hidden><h2>Задания</h2><p class="notice math-note">Формулы LaTeX: <code>$x^2$</code>, <code>$\frac{1}{2}$</code>, <code>$\sqrt{16}$</code>. Варианты ответа вводите по одному на строке.</p><div id="quest-container"></div><button class="add-btn" id="btn-add" onclick="addQuest()">+ Добавить задание</button></section>
+<section data-panel="design" hidden><h2>Оформление чата</h2><div id="design-settings"></div></section>
+<section data-panel="rules" hidden><h2>Правила игры</h2><div id="rules-settings"></div></section>
+<section data-panel="final" hidden><h2>Итоговые реплики</h2><div id="final-settings"></div></section>
 </div>
+<footer class="author">© Креативные уроки<br>Все права защищены, принадлежат Гальмиз Марии Александровне.</footer>
+</aside>
+<main class="preview-main">
+<div class="preview-head"><div><strong>Живой предпросмотр</strong><span>Изменения видны сразу · тестируйте готовый диалог</span></div><div class="preview-modes"><button id="btn-preview" class="tool-btn primary">▶ Тестировать</button><button id="btn-preview-reset" class="tool-btn" title="Сброс теста">↻</button><button id="btn-device" class="tool-btn">▣ Телефон</button><button id="btn-full" class="tool-btn">⛶</button></div></div>
+<div class="toolbar" aria-label="Проект и экспорт">
+<button id="btn-reset" class="tool-btn">＋ Новый</button><button id="btn-load" class="tool-btn">📂 Загрузить JSON</button><button id="btn-save" class="tool-btn">💾 Сохранить</button><button id="btn-download-project" class="tool-btn">⬇ JSON</button><button id="btn-html" class="tool-btn">⬇ HTML</button><button id="btn-copy" class="tool-btn">Скопировать код</button><button id="btn-light" class="tool-btn primary">Облегчить код</button><button id="btn-code-file" class="tool-btn">⬇ Код</button><input id="project-file" type="file" accept=".json,application/json" hidden>
+</div>
+<div id="save-status" class="status" role="status" aria-live="polite">Готово к работе</div>
+<div class="stage-surround" id="stage-surround">
+<div id="preview-box"><div class="widget-wrapper">
+<button type="button" class="avatar-ring" id="prev-ring" aria-label="Открыть чат"><img id="prev-img-ring" alt=""></button>
+<div class="chat-window" id="prev-chat">
+<div class="chat-header"><div class="header-info"><img id="prev-img-head" class="header-avatar" alt=""><span id="prev-name">Аватар</span></div><div class="game-progress"></div><div id="prev-timer" class="timer-display">00:00</div><button class="close-btn" aria-label="Закрыть чат">×</button></div>
+<div class="chat-messages" id="prev-msgs"></div><div class="chat-input-area" id="prev-input-area"><input type="text" class="chat-input" id="prev-in" placeholder="Ваш ответ..."><button class="send-btn" aria-label="Отправить ответ"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button></div>
+</div></div></div>
+</div>
+<details class="export-code"><summary>Готовый код Genially</summary><textarea id="output-code" class="code-output" readonly placeholder="Код появится после нажатия кнопки"></textarea><p class="notice">В Genially: Вставка → Другое. HTML работает без интернета, JSON предназначен для редактирования.</p></details>
+</main></div></div>
 
 <script src="vendor/katex.js"></script>
 <script>
@@ -273,78 +246,132 @@
     function formulas(s){return Array.from(String(s??'').matchAll(mathRE),m=>m[1]||m[2]||m[3]||m[4]);}
     function compileMath(s,dict){for(const f of formulas(s)){if(Object.hasOwn(dict,f))continue;try{dict[f]=katex.renderToString(f,{output:'mathml',throwOnError:true,trust:false,strict:'ignore',maxExpand:500,maxSize:20});}catch{dict[f]=esc(f);}}}
     function choices(v){let raw=String(v??'');if(raw.includes('\n'))return raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);let list=[],part='',math=false;for(let ch of raw){if(ch==='$')math=!math;if(ch===','&&!math){list.push(part.trim());part='';}else part+=ch;}list.push(part.trim());return list.filter(Boolean);}
-    function defaultProject(){return {format:'talking-avatar',version:2,lang:'ru',avatar:defBot,name:'',accent:'#f72585',timer:false,minutes:5,winAll:texts.ru.wWinAll,winHalf:texts.ru.wWinHalf,lose:texts.ru.wLose,quests:[{type:'text',q:'Сколько будет 2+2?',a:'4',opts:'',img:null,aud:null},{type:'choice',q:'Столица Франции?',a:'Париж',opts:'Лондон\nПариж\nБерлин',img:null,aud:null}]}}
-    let project=defaultProject(),preview=null,lastCode='',compactMode=false,revision=0,saveTimer;
+    const TYPES={text:'Ввод ответа',choice:'Один ответ',multi:'Несколько ответов',order:'Восстановление порядка',match:'Сопоставление',blank:'Заполнение пропусков',audio:'Аудирование'};
+    const FONTS=['Arial','Comic Sans MS','Verdana','Georgia','Tahoma','Trebuchet MS','Times New Roman','Courier New','Arial Rounded MT Bold','Impact','Palatino Linotype','Calibri','Gill Sans','Century Gothic','Avenir Next','Nunito','system-ui'];
+    const LANG={ru:{name:'Аватар',placeholder:'Ваш ответ…',result:'🏆 Результат:\n✅ Верно: {c}\n❌ Неверно: {w}',timeout:'Время вышло!',correct:'Верно',incorrect:'Неверно',open:'Открыть чат',close:'Закрыть чат',send:'Отправить ответ',check:'Проверить',clear:'Очистить',choose:'Выберите собеседника',multi:'Выберите все правильные ответы.',order:'Нажимайте элементы в правильном порядке.',match:'Выберите слева, затем подходящий элемент справа.',retry:'Повторить ошибки',retryTitle:'Работа над ошибками',retryResult:'Повтор: {c} из {t}',start:'Начать заново',select:'Выберите ответ',finish:'Задание завершено',unanswered:'Без ответа: {n}',listen:'Прослушайте аудио и ответьте.'},en:{name:'Avatar',placeholder:'Your answer…',result:'🏆 Result:\n✅ Correct: {c}\n❌ Incorrect: {w}',timeout:'Time is up!',correct:'Correct',incorrect:'Incorrect',open:'Open chat',close:'Close chat',send:'Send answer',check:'Check',clear:'Clear',choose:'Choose your partner',multi:'Select all correct answers.',order:'Choose items in the correct order.',match:'Choose a left item, then its match.',retry:'Retry mistakes',retryTitle:'Review mistakes',retryResult:'Review: {c} of {t}',start:'Start again',select:'Choose an answer',finish:'Complete',unanswered:'Unanswered: {n}',listen:'Listen and answer.'}};
+    const uid=()=>globalThis.crypto?.randomUUID?.()||'h'+Date.now().toString(36)+Math.random().toString(36).slice(2);
+    function newHero(name='',photo=null){return{id:uid(),name,idle:photo||null,talk:null,correct:null,wrong:null};}
+    function newQuest(){return {type:'text',q:'',a:'',opts:'',pairs:'',img:null,aud:null,hero:'auto',correctReply:'',wrongReply:''};}
+    function defaults(){return {ring:90,font:'Arial',fontSize:17,headSize:36,msgSize:32,chat:'#120c1c',chatInk:'#f2ecff',bot:'#2d253e',botInk:'#ffffff',user:'#f72585',userInk:'#ffffff',button:'#a450f3',buttonInk:'#ffffff',correctColor:'#168349',wrongColor:'#bd293e',opacity:100,bg:null};}
+    function defaultProject(){return {format:'talking-avatar',version:3,lang:'ru',mode:'quiz',heroMode:'single',heroes:[newHero()],accent:'#f72585',timer:false,minutes:5,retry:true,delay:1.2,good:'Отлично! Продолжаем.',bad:'Попробуем разобраться в следующем задании.',winAll:texts.ru.wWinAll,winHalf:texts.ru.wWinHalf,lose:texts.ru.wLose,design:defaults(),quests:[{...newQuest(),q:'Сколько будет 2+2?',a:'4'},{...newQuest(),type:'choice',q:'Столица Франции?',a:'Париж',opts:'Лондон\nПариж\nБерлин'}]};}
+    let project=defaultProject(),preview=null,lastCode='',compactMode=false,revision=0,saveTimer,tab='project';
     const validData=(s,type)=>typeof s==='string' && new RegExp('^data:'+type+'/[a-z0-9.+-]+[;,]','i').test(s);
-    function normalize(p){
-      if(!p||p.format!=='talking-avatar'||!Array.isArray(p.quests))throw Error('Это не JSON-проект «Говорящий аватар».');
-      const d=defaultProject();for(const k of ['name','winAll','winHalf','lose'])if(typeof p[k]==='string')d[k]=p[k];
-      d.lang=p.lang==='en'?'en':'ru';d.accent=/^#[0-9a-f]{6}$/i.test(p.accent)?p.accent:d.accent;
-      d.timer=!!p.timer;d.minutes=Math.max(1,Math.min(30,Number(p.minutes)||5));
-      if(p.avatar&&!validData(p.avatar,'image'))throw Error('Недопустимый формат аватара.');d.avatar=p.avatar||d.avatar;
-      d.quests=p.quests.map((q,i)=>{if(!q||!['choice','text'].includes(q.type))throw Error('Неизвестный тип задания '+(i+1));for(const [k,type] of [['img','image'],['aud','audio']])if(q[k]&&!validData(q[k],type))throw Error('Неверный формат медиа в задании '+(i+1));return {type:q.type,q:String(q.q??''),a:String(q.a??''),opts:Array.isArray(q.opts)?q.opts.join('\n'):String(q.opts??''),img:q.img||null,aud:q.aud||null};});
-      return d;
-    }
+    const color=(x,d)=>/^#[0-9a-f]{6}$/i.test(x)?x:d;
+    const clamp=(n,min,max,def)=>Number.isFinite(Number(n))?Math.max(min,Math.min(max,Number(n))):def;
+    function normMedia(v,t){if(!v)return null;if(!validData(v,t))throw Error('Недопустимый формат '+t);return v;}
+    function normalize(p){if(!p||p.format!=='talking-avatar'||!Array.isArray(p.quests))throw Error('Это не JSON-проект «Говорящий аватар».');
+      let d=defaultProject();for(let k of ['winAll','winHalf','lose','good','bad'])if(typeof p[k]==='string')d[k]=p[k];d.lang=p.lang==='en'?'en':'ru';d.mode=p.mode==='dialogue'?'dialogue':'quiz';d.heroMode=['single','select','sequence'].includes(p.heroMode)?p.heroMode:'single';d.accent=color(p.accent,d.accent);d.timer=!!p.timer;d.minutes=clamp(p.minutes??5,1,30,5);d.retry=p.retry!==false;d.delay=clamp(p.delay??1.2,.3,5,1.2);
+      let heroes=Array.isArray(p.heroes)&&p.heroes.length?p.heroes:[{name:p.name||'',idle:p.avatar&&p.avatar!==defBot?p.avatar:null}];let used=new Set();d.heroes=heroes.map(h=>{let id=typeof h.id==='string'&&h.id&&!used.has(h.id)?h.id:uid();used.add(id);return {id,name:String(h.name??''),idle:normMedia(h.idle,'image'),talk:normMedia(h.talk,'image'),correct:normMedia(h.correct,'image'),wrong:normMedia(h.wrong,'image')};});
+      let des=p.design||{},df=defaults();for(let k of ['chat','chatInk','bot','botInk','user','userInk','button','buttonInk','correctColor','wrongColor'])df[k]=color(des[k],df[k]);if(!p.design){df.user=d.accent;df.button=d.accent;}df.font=FONTS.includes(des.font)?des.font:df.font;df.fontSize=clamp(des.fontSize??17,11,40,17);df.ring=clamp(des.ring??90,40,300,90);df.headSize=clamp(des.headSize??36,22,100,36);df.msgSize=clamp(des.msgSize??32,18,100,32);df.opacity=clamp(des.opacity??100,10,100,100);df.bg=normMedia(des.bg,'image');d.design=df;
+      d.quests=p.quests.map((q,i)=>{if(!q||!Object.hasOwn(TYPES,q.type))throw Error('Неизвестный тип задания '+(i+1));return {...newQuest(),type:q.type,q:String(q.q??''),a:String(q.a??''),opts:Array.isArray(q.opts)?q.opts.join('\n'):String(q.opts??''),pairs:String(q.pairs??''),img:normMedia(q.img,'image'),aud:normMedia(q.aud,'audio'),hero:used.has(q.hero)?q.hero:'auto',correctReply:String(q.correctReply??''),wrongReply:String(q.wrongReply??'')};});
+      return d;}
     const status=t=>$('save-status').textContent=t;
     function invalidate(){revision++;lastCode='';$('output-code').value='';}
-    function changed(){invalidate();if(preview)updateIdle();clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),500);}
+    function changed(){invalidate();if(tab==='design'&&preview)theme($('preview-box').querySelector('.widget-wrapper'),project.design);else updateIdle();clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),500);}
     let dbPromise;
     function database(){return dbPromise??=new Promise((resolve,reject)=>{const r=indexedDB.open('talking-avatar-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('projects');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
     async function save(manual){try{const db=await database();const snapshot=structuredClone(project);await new Promise((ok,no)=>{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(snapshot,'current');tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error);});if(manual)status('Проект сохранён в этом браузере. Для резервной копии скачайте JSON.');}catch(e){if(manual)status('Не удалось сохранить в браузере. Скачайте JSON.');}}
     async function loadSaved(){try{const db=await database();let p=await new Promise((ok,no)=>{const r=db.transaction('projects').objectStore('projects').get('current');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});if(p&&revision===0){project=normalize(p);applyProject();status('Восстановлен последний проект.');}}catch{}}
     function readFile(file){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file);});}
     async function validateImage(src){await new Promise((ok,no)=>{let im=new Image();im.onload=ok;im.onerror=()=>no(Error('Изображение повреждено или не поддерживается.'));im.src=src;});}
-    async function validateAudio(src){await new Promise((ok,no)=>{let a=document.createElement('audio'),timer=setTimeout(()=>finish(false),12000);let finish=good=>{clearTimeout(timer);a.removeAttribute('src');a.load();good?ok():no(Error('Аудиофайл повреждён или не поддерживается.'));};a.addEventListener('loadedmetadata',()=>finish(true),{once:true});a.addEventListener('error',()=>finish(false),{once:true});a.preload='metadata';a.src=src;});}
-    async function media(file,target,key,type){if(!file)return;try{let src=await readFile(file);if(!validData(src,type))throw Error('Неподдерживаемый тип файла.');await (type==='image'?validateImage(src):validateAudio(src));if(target!==project&&!project.quests.includes(target))return;
-        target[key]=src;changed();renderQuestions();updateIdle();status('Файл загружен. GIF и прозрачность сохранены.');}catch(e){status(e.message||'Не удалось загрузить файл.');}}
+    async function validateAudio(src){await new Promise((ok,no)=>{let a=document.createElement('audio'),timer=setTimeout(()=>finish(false),12000),done=false;let finish=good=>{if(done)return;done=true;clearTimeout(timer);a.removeAttribute('src');a.load();good?ok():no(Error('Аудиофайл повреждён или не поддерживается.'));};a.addEventListener('loadedmetadata',()=>finish(true),{once:true});a.addEventListener('error',()=>finish(false),{once:true});a.preload='metadata';a.src=src;});}
+    async function checkAllMedia(p){const imgs=[p.design.bg,...p.heroes.flatMap(h=>[h.idle,h.talk,h.correct,h.wrong]),...p.quests.map(q=>q.img)].filter(Boolean),auds=p.quests.map(q=>q.aud).filter(Boolean);for(let s of new Set(imgs))await validateImage(s);for(let s of new Set(auds))await validateAudio(s);}
+    async function media(file,target,key,type,render){if(!file)return;try{let src=await readFile(file);if(!validData(src,type))throw Error('Неподдерживаемый тип файла.');await (type==='image'?validateImage(src):validateAudio(src));if(target!==project.design&&!project.heroes.includes(target)&&!project.quests.includes(target))return;target[key]=src;changed();render();status('Файл загружен. GIF и прозрачность сохранены.');}catch(e){status(e.message||'Не удалось загрузить файл.');}}
     function label(text,el){const g=document.createElement('label');g.className='q-input-group';g.style.display='block';const n=document.createElement('span');n.className='q-label';n.textContent=text;g.append(n,el);return g;}
     function field(v,fn,multi=false){let el=document.createElement(multi?'textarea':'input');el.className='q-inp';el.value=v;el.oninput=()=>{fn(el.value);changed()};return el;}
-    function mini(t,fn){let b=document.createElement('button');b.type='button';b.textContent=t;b.className='q-del';b.style.background='var(--border)';b.onclick=fn;return b;}
-    function renderQuestions(){const host=$('quest-container'),scroll=host.scrollTop;host.replaceChildren();
-      project.quests.forEach((q,i)=>{const card=document.createElement('div');card.className='q-card';
-        const head=document.createElement('div');head.className='q-header';const badge=document.createElement('span');badge.className='q-type';badge.textContent=(i+1)+'. '+(q.type==='text'?'✍️ Ввод ответа':'🔘 Выбор ответа');head.append(badge);
-        const tools=document.createElement('div');tools.style.display='flex';tools.append(mini('↑',()=>move(i,-1)),mini('↓',()=>move(i,1)),mini('⧉',()=>{project.quests.splice(i+1,0,structuredClone(q));changed();renderQuestions()}),mini('×',()=>{project.quests.splice(i,1);changed();renderQuestions()}));head.append(tools);card.append(head);
-        const sel=document.createElement('select');sel.className='q-inp';sel.innerHTML='<option value="text">Ввод ответа</option><option value="choice">Выбор ответа</option>';sel.value=q.type;sel.onchange=()=>{q.type=sel.value;changed();renderQuestions()};card.append(label('Тип вопроса',sel),label('Текст вопроса',field(q.q,v=>q.q=v,true)));
-        const bar=document.createElement('div');bar.className='q-media-bar';for(const [key,type,title] of [['img','image','🖼 Фото / GIF'],['aud','audio','🎵 Аудио']]){let l=document.createElement('label');l.className='media-btn'+(q[key]?' active':'');l.textContent=title+(q[key]?' ✓':'');let f=document.createElement('input');f.type='file';f.accept=type+'/*';f.className='file-input';f.onchange=()=>media(f.files[0],q,key,type);l.append(f);bar.append(l);if(q[key])bar.append(mini('×',()=>{q[key]=null;changed();renderQuestions()}));}card.append(bar);
-        if(q.type==='choice')card.append(label('Варианты ответа (каждый с новой строки)',field(q.opts,v=>q.opts=v,true)));
-        card.append(label('Правильный ответ (точный текст; для дробей можно LaTeX)',field(q.a,v=>q.a=v)));host.append(card);
-      });host.scrollTop=scroll;
-    }
+    function select(v,options,fn){let e=document.createElement('select');e.className='q-inp';for(const [value,name] of options){let o=document.createElement('option');o.value=value;o.textContent=name;e.append(o);}e.value=v;e.onchange=()=>{fn(e.value);changed()};return e;}
+    function flag(t,v,fn){let l=document.createElement('label');l.className='row';let el=document.createElement('input');el.type='checkbox';el.checked=v;el.onchange=()=>{fn(el.checked);changed()};l.append(el,document.createTextNode(t));return l;}
+    function slider(v,min,max,step,fn,suffix=''){let row=document.createElement('div');row.className='range-row';let e=document.createElement('input');e.type='range';e.min=min;e.max=max;e.step=step;e.value=v;let out=document.createElement('output');out.textContent=v+suffix;e.oninput=()=>{out.textContent=e.value+suffix;fn(Number(e.value));changed()};row.append(e,out);return row;}
+    function colorField(v,fn){let el=document.createElement('input');el.type='color';el.value=v;el.oninput=()=>{fn(el.value);changed()};return el;}
+    function mini(t,fn,title=t){let b=document.createElement('button');b.type='button';b.textContent=t;b.title=title;b.setAttribute('aria-label',title);b.className='q-del';b.style.background='var(--border)';b.onclick=fn;return b;}
+    function upload(target,key,type,title,render){let box=document.createElement('div');box.className='row';box.style.margin='0';let l=document.createElement('label');l.className='media-btn'+(target[key]?' active':'');l.textContent=title+(target[key]?' ✓':'');let f=document.createElement('input');f.type='file';f.accept=type+'/*';f.className='file-input';f.setAttribute('aria-label',title);f.onchange=()=>media(f.files[0],target,key,type,render);l.append(f);box.append(l);if(target[key])box.append(mini('×',()=>{target[key]=null;changed();render()},'Удалить '+title));return box;}
+    function renderProject(){let h=$('project-settings');h.replaceChildren(label('Язык интерфейса игры',select(project.lang,[['ru','Русский'],['en','English']],v=>project.lang=v)),label('Режим',select(project.mode,[['quiz','Классический квиз'],['dialogue','Живой диалог']],v=>project.mode=v)),label('Собеседники',select(project.heroMode,[['single','Один аватар'],['select','Ученик выбирает аватар'],['sequence','Аватары по очереди / по заданию']],v=>project.heroMode=v)));let p=document.createElement('p');p.className='notice';p.textContent='В квизе ответы окрашиваются. В живом диалоге герой отвечает репликой; результат подсчитывается в конце. Содержание заданий не переводится.';h.append(p);}
+    function renderHeroes(){const host=$('heroes-list');host.replaceChildren();project.heroes.forEach((hero,i)=>{let card=document.createElement('div');card.className='hero-card';let head=document.createElement('div');head.className='row';let im=document.createElement('img');im.src=hero.idle||defBot;head.append(im,document.createTextNode('Аватар '+(i+1)));if(project.heroes.length>1)head.append(mini('×',()=>{project.heroes.splice(i,1);project.quests.forEach(q=>{if(q.hero===hero.id)q.hero='auto'});changed();renderHeroes();renderQuestions()},'Удалить аватар'));card.append(head,label('Имя',field(hero.name,v=>hero.name=v)));let grid=document.createElement('div');grid.className='media-grid';for(const [key,name] of [['idle','Ожидание'],['talk','Разговор'],['correct','Верный ответ'],['wrong','Ошибка']])grid.append(upload(hero,key,'image',name,renderHeroes));card.append(grid);host.append(card);});}
+    function renderDesign(){let h=$('design-settings'),d=project.design;h.replaceChildren(label('Шрифт',select(d.font,FONTS.map(f=>[f,f]),v=>d.font=v)),label('Размер текста',slider(d.fontSize,11,40,1,v=>d.fontSize=v,' px')),label('Размер стартового аватара',slider(d.ring,40,300,5,v=>d.ring=v,' px')),label('Аватар в шапке',slider(d.headSize,22,100,1,v=>d.headSize=v,' px')),label('Аватар рядом с репликой',slider(d.msgSize,18,100,1,v=>d.msgSize=v,' px')),label('Прозрачность облачков',slider(d.opacity,10,100,5,v=>d.opacity=v,'%')));for(let [k,t] of [['chat','Фон окна'],['chatInk','Основной текст'],['bot','Фон реплики героя'],['botInk','Текст героя'],['user','Фон реплики ученика'],['userInk','Текст ученика'],['button','Цвет кнопок'],['buttonInk','Текст кнопок'],['correctColor','Фон верного ответа'],['wrongColor','Фон ошибки']])h.append(label(t,colorField(d[k],v=>d[k]=v)));h.append(label('Фоновая картинка чата',upload(d,'bg','image','Загрузить фон',renderDesign)));}
+    function renderRules(){let h=$('rules-settings');h.replaceChildren(flag('Включить таймер',project.timer,v=>project.timer=v),label('Время на игру (минут)',slider(project.minutes,1,30,1,v=>project.minutes=v)),flag('Повторить только ошибочные задания',project.retry,v=>project.retry=v),label('Длительность реакции героя',slider(project.delay,.3,5,.1,v=>project.delay=v,' с')),label('Реплика при верном ответе',field(project.good,v=>project.good=v,true)),label('Реплика при ошибке',field(project.bad,v=>project.bad=v,true)));let p=document.createElement('p');p.className='notice';p.textContent='Общие реплики можно заменить индивидуальными в карточке задания. Повтор ошибок сохраняет исходный результат и показывает отдельный итог.';h.append(p);}
+    function renderFinal(){let h=$('final-settings');h.replaceChildren(label('Все верно (100%)',field(project.winAll,v=>project.winAll=v,true)),label('Больше половины (>50%)',field(project.winHalf,v=>project.winHalf=v,true)),label('Половина или меньше (≤50%)',field(project.lose,v=>project.lose=v,true)));}
+    function renderQuestions(){const host=$('quest-container');host.replaceChildren();project.quests.forEach((q,i)=>{const card=document.createElement('div');card.className='q-card';const head=document.createElement('div');head.className='q-header';const badge=document.createElement('span');badge.className='q-type';badge.textContent=(i+1)+'. '+TYPES[q.type];head.append(badge);const tools=document.createElement('div');tools.style.display='flex';tools.append(mini('↑',()=>move(i,-1),'Вверх'),mini('↓',()=>move(i,1),'Вниз'),mini('⧉',()=>{project.quests.splice(i+1,0,structuredClone(q));changed();renderQuestions()},'Дублировать'),mini('×',()=>{project.quests.splice(i,1);changed();renderQuestions()},'Удалить'));head.append(tools);card.append(head,label('Тип задания',select(q.type,Object.entries(TYPES),v=>{q.type=v;renderQuestions()})),label('Вопрос / реплика',field(q.q,v=>q.q=v,true)),label('Собеседник (для режима «по очереди»)',select(q.hero,[['auto','Автоматически'],...project.heroes.map((h,n)=>[h.id,h.name||'Аватар '+(n+1)])],v=>q.hero=v)));
+      let bar=document.createElement('div');bar.className='media-grid';bar.append(upload(q,'img','image','Фото / GIF',renderQuestions),upload(q,'aud','audio','Аудио',renderQuestions));card.append(bar);
+      if(['choice','multi','order'].includes(q.type))card.append(label(q.type==='order'?'Элементы в правильном порядке (по одному на строке)':'Варианты ответа (по одному на строке)',field(q.opts,v=>q.opts=v,true)));
+      if(q.type==='match')card.append(label('Пары: слева | справа (каждая на новой строке)',field(q.pairs,v=>q.pairs=v,true)));
+      else if(q.type!=='order')card.append(label(q.type==='multi'?'Верные ответы (каждый на новой строке)':q.type==='blank'?'Слово / фраза для пропуска':'Правильный ответ (точный текст)',field(q.a,v=>q.a=v,q.type==='multi')));
+      let det=document.createElement('details');let sum=document.createElement('summary');sum.className='q-label';sum.textContent='Индивидуальные реакции героя';det.append(sum,label('При верном ответе',field(q.correctReply,v=>q.correctReply=v,true)),label('При ошибке',field(q.wrongReply,v=>q.wrongReply=v,true)));card.append(det);host.append(card);});}
     function move(i,d){const j=i+d;if(j<0||j>=project.quests.length)return;[project.quests[i],project.quests[j]]=[project.quests[j],project.quests[i]];changed();renderQuestions();}
-    window.addQuest=()=>{project.quests.push({type:'text',q:'',a:'',opts:'',img:null,aud:null});changed();renderQuestions();$('quest-container').scrollTop=$('quest-container').scrollHeight;};
-    function applyProject(){for(const [id,key] of [['inp-lang','lang'],['inp-name','name'],['inp-accent','accent'],['inp-timer-min','minutes'],['inp-win-all','winAll'],['inp-win-half','winHalf'],['inp-lose','lose']])$(id).value=project[key];$('inp-timer-on').checked=project.timer;renderQuestions();updateIdle();}
-    function updateIdle(){if(preview)preview.destroy();preview=null;const p=$('preview-box');p.querySelector('.avatar-ring').hidden=false;p.querySelector('.chat-window').classList.remove('open');$('prev-img-ring').src=project.avatar;$('prev-img-head').src=project.avatar;$('prev-name').textContent=project.name||texts[project.lang].wName;$('prev-in').placeholder=texts[project.lang].wPh;p.querySelector('.send-btn').style.background=project.accent;$('label-img').textContent=project.avatar===defBot?'📂 Загрузить аватар':'✅ Аватар загружен';$('prev-ring').onclick=()=>startPreview();}
-    window.changeLang=()=>{project.lang=$('inp-lang').value;changed();updateIdle();};
-    function dataFor(validate=true){let p=structuredClone(project);let qs=p.quests.map((q,i)=>{let opts=choices(q.opts);if(validate){if(!q.q.trim()&&!q.img&&!q.aud)throw Error('Заполните вопрос №'+(i+1));if(!q.a.trim())throw Error('Укажите правильный ответ в задании №'+(i+1));if(q.type==='choice'&&(opts.length<2||!opts.some(x=>x.trim().toLowerCase()===q.a.trim().toLowerCase())))throw Error('Проверьте варианты и правильный ответ в задании №'+(i+1));}return {...q,options:opts};});if(validate&&!qs.length)throw Error('Добавьте хотя бы одно задание.');let math=Object.create(null);for(let q of qs){compileMath(q.q,math);compileMath(q.a,math);q.options.forEach(o=>compileMath(o,math));}for(let s of [p.winAll,p.winHalf,p.lose,p.name])compileMath(s,math);return {...p,quests:qs,math,user:defUser,ui:{name:p.name||texts[p.lang].wName,placeholder:texts[p.lang].wPh,result:texts[p.lang].resText,timeout:p.lang==='en'?'Time is up!':'Время вышло!',correct:p.lang==='en'?'Correct':'Верно',incorrect:p.lang==='en'?'Incorrect':'Неверно',open:p.lang==='en'?'Open chat':'Открыть чат',close:p.lang==='en'?'Close chat':'Закрыть чат',send:p.lang==='en'?'Send answer':'Отправить ответ'},sounds:{click:sClick,ping:sPing,correct:sCorrect,wrong:sWrong}};}
-    // A single runtime powers both preview and exported games.
+    window.addQuest=()=>{project.quests.push(newQuest());changed();renderQuestions();document.querySelector('.panel-scroll').scrollTop=document.querySelector('.panel-scroll').scrollHeight;};
+    function applyProject(){renderProject();renderHeroes();renderDesign();renderRules();renderFinal();renderQuestions();updateIdle();}
+    function setTab(t){tab=t;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x.dataset.tab===t));document.querySelectorAll('[data-panel]').forEach(x=>x.hidden=x.dataset.panel!==t);document.querySelector('.panel-scroll').scrollTop=0;}
+    document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$('add-hero').onclick=()=>{project.heroes.push(newHero());changed();renderHeroes();renderQuestions();};
+    function theme(root,d){for(let [k,v] of Object.entries({'--ring-size':d.ring+'px','--head-size':d.headSize+'px','--msg-size':d.msgSize+'px','--game-font':JSON.stringify(d.font)+',sans-serif','--game-size':d.fontSize+'px','--chat-color':d.chat,'--chat-ink':d.chatInk,'--bot-color':d.bot,'--bot-ink':d.botInk,'--user-color':d.user,'--user-ink':d.userInk,'--button-color':d.button,'--button-ink':d.buttonInk,'--correct-color':d.correctColor,'--wrong-color':d.wrongColor,'--bubble-alpha':d.opacity/100}))root.style.setProperty(k,v);let w=root.querySelector('.chat-window');w.style.backgroundImage=d.bg?'url('+JSON.stringify(d.bg)+')':'none';w.style.backgroundSize='cover';w.style.backgroundPosition='center';}
+    function updateIdle(){if(preview)preview.destroy();preview=null;const p=$('preview-box'),root=p.querySelector('.widget-wrapper');root.querySelector('.hero-picker')?.remove();theme(root,project.design);p.querySelector('.avatar-ring').hidden=false;p.querySelector('.chat-window').classList.remove('open');$('prev-img-ring').src=project.heroes[0].idle||defBot;$('prev-img-head').src=project.heroes[0].idle||defBot;$('prev-name').textContent=project.heroes[0].name||LANG[project.lang].name;$('prev-in').placeholder=LANG[project.lang].placeholder;$('prev-ring').onclick=()=>startPreview();}
+    function lines(s){return String(s??'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+    const norm=s=>String(s??'').trim().toLowerCase();
+    function dataFor(validate=true){let p=structuredClone(project),math=Object.create(null);let qs=p.quests.map((q,i)=>{let opts=choices(q.opts),ans=q.type==='multi'?lines(q.a):[q.a],pairs=lines(q.pairs).map(x=>x.split('|').map(z=>z.trim()));let bad=msg=>{throw Error('Задание '+(i+1)+': '+msg);};if(validate){if(!q.q.trim()&&!q.img&&!q.aud)bad('заполните вопрос');if(q.type==='audio'&&!q.aud)bad('загрузите аудиофайл');if(!['order','match'].includes(q.type)&&!q.a.trim())bad('укажите правильный ответ');if(['choice','multi','order'].includes(q.type)&&(opts.length<2||new Set(opts.map(norm)).size!==opts.length))bad('нужно не менее двух различных вариантов');if(['choice','multi'].includes(q.type)&&(!ans.length||ans.some(x=>!opts.some(o=>norm(o)===norm(x)))))bad('правильный ответ должен быть среди вариантов');if(q.type==='match'&&(pairs.length<2||pairs.some(x=>x.length!==2||!x[0]||!x[1])||new Set(pairs.map(x=>norm(x[0]))).size!==pairs.length||new Set(pairs.map(x=>norm(x[1]))).size!==pairs.length))bad('нужны уникальные пары «слева | справа»');}for(let s of [q.q,q.a,q.correctReply,q.wrongReply,...opts,...pairs.flat()])compileMath(s,math);return {...q,options:opts,answers:ans,pairList:pairs};});if(validate&&!qs.length)throw Error('Добавьте хотя бы одно задание.');for(let s of [p.winAll,p.winHalf,p.lose,p.good,p.bad,...p.heroes.map(h=>h.name)])compileMath(s,math);return {...p,quests:qs,math,user:defUser,defBot,ui:LANG[p.lang],sounds:{click:sClick,ping:sPing,correct:sCorrect,wrong:sWrong}};}
+    // One runtime for preview and both export formats.
     function mountGame(root,C){
-      const find=s=>root.querySelector(s),ring=find('.avatar-ring'),win=find('.chat-window'),logs=find('.chat-messages'),area=find('.chat-input-area'),input=find('.chat-input'),send=find('.send-btn'),timer=find('.timer-display'),close=find('.close-btn');
-      let current=0,correct=0,wrong=0,active=false,locked=false,opened=false,iv=null,pending=null,remaining=0,deadline=0,seq=0;let sounds={};
+      const find=s=>root.querySelector(s),ring=find('.avatar-ring'),win=find('.chat-window'),logs=find('.chat-messages'),area=find('.chat-input-area'),input=find('.chat-input'),send=find('.send-btn'),timer=find('.timer-display'),close=find('.close-btn'),progress=find('.game-progress'),headAvatar=find('.header-avatar'),headName=find('.header-info span');
+      let queue=C.quests.map((q,i)=>i),current=0,correct=0,wrong=0,active=false,locked=false,opened=false,iv=null,pending=null,remaining=0,deadline=0,seq=0,round=0,miss=[],initial=null,selected=0,heroIndex=0,phase='idle';let sounds={},picker=null,talkTimer=null;
       const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const rich=s=>{let str=String(s??''),re=/\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$|\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g,last=0,m,out='';while((m=re.exec(str))){let f=m[1]||m[2]||m[3]||m[4];out+=escape(str.slice(last,m.index)).replace(/\n/g,'<br>')+(Object.hasOwn(C.math,f)?C.math[f]:escape(m[0]));last=re.lastIndex;}return out+escape(str.slice(last)).replace(/\n/g,'<br>');};
+      function theme(){let d=C.design;for(let [k,v] of Object.entries({'--ring-size':d.ring+'px','--head-size':d.headSize+'px','--msg-size':d.msgSize+'px','--game-font':JSON.stringify(d.font)+',sans-serif','--game-size':d.fontSize+'px','--chat-color':d.chat,'--chat-ink':d.chatInk,'--bot-color':d.bot,'--bot-ink':d.botInk,'--user-color':d.user,'--user-ink':d.userInk,'--button-color':d.button,'--button-ink':d.buttonInk,'--correct-color':d.correctColor,'--wrong-color':d.wrongColor,'--bubble-alpha':d.opacity/100}))root.style.setProperty(k,v);win.style.backgroundImage=d.bg?'url('+JSON.stringify(d.bg)+')':'none';win.style.backgroundSize='cover';win.style.backgroundPosition='center';}
+      const getHero=()=>C.heroes[heroIndex]||C.heroes[0],name=(h,i)=>h.name||C.ui.name+(C.heroes.length>1?' '+(i+1):''),pose=(h,p)=>h[p]||h.idle||C.defBot;
+      function setPose(p){phase=p;let h=getHero();headAvatar.src=pose(h,p);headName.innerHTML=rich(name(h,heroIndex));}
+      function speaker(q,idx){if(C.heroMode==='select')return selected;if(C.heroMode==='sequence'){const explicit=C.heroes.findIndex(h=>h.id===q.hero);return explicit>=0?explicit:idx%C.heroes.length;}return 0;}
       function sound(k){try{const a=sounds[k]??=new Audio(C.sounds[k]);a.currentTime=0;a.play().catch(()=>{});}catch{}}
-      ring.querySelector('img').src=C.avatar;find('.header-avatar').src=C.avatar;find('.header-info span').innerHTML=rich(C.ui.name);root.style.setProperty('--accent',C.accent);send.style.background=C.accent;input.placeholder=C.ui.placeholder;ring.ariaLabel=C.ui.open;close.ariaLabel=C.ui.close;send.ariaLabel=C.ui.send;
+      theme();ring.querySelector('img').src=pose(C.heroes[0],'idle');setPose('idle');input.placeholder=C.ui.placeholder;ring.ariaLabel=C.ui.open;close.ariaLabel=C.ui.close;send.ariaLabel=C.ui.send;
       function scroll(){logs.scrollTop=logs.scrollHeight;}
-      function message(role,txt,img,aud,ok){const d=document.createElement('div');d.className='message msg-'+role;const im=document.createElement('img');im.className='msg-avatar';im.src=role==='bot'?C.avatar:C.user;im.alt='';const cont=document.createElement('div');cont.className='bubble-cont';const b=document.createElement('div');b.className='bubble';b.innerHTML=rich(txt);if(role==='user'&&ok!=null){b.style.background=ok?'#168349':'#bd293e';b.setAttribute('aria-label',(ok?C.ui.correct:C.ui.incorrect)+': '+txt);}cont.append(b);
+      function message(role,txt,img,aud,ok,botPose='talk'){const d=document.createElement('div');d.className='message msg-'+role;const im=document.createElement('img');im.className='msg-avatar';im.src=role==='bot'?pose(getHero(),botPose):C.user;im.alt='';const cont=document.createElement('div');cont.className='bubble-cont';const b=document.createElement('div');b.className='bubble';if(role==='bot'&&C.heroes.length>1){let who=document.createElement('span');who.className='task-instruction';who.textContent=name(getHero(),heroIndex);cont.append(who);}b.innerHTML=rich(txt);if(role==='user'&&ok!=null){if(C.mode==='quiz')b.style.background=ok?'var(--correct-color)':'var(--wrong-color)';b.setAttribute('aria-label',(ok?C.ui.correct:C.ui.incorrect)+': '+txt);}cont.append(b);
       if(img){const md=document.createElement('div');md.className='chat-media';const i=document.createElement('img');i.src=img;i.alt='';i.onload=scroll;md.append(i);cont.append(md);}
-      if(aud){const a=document.createElement('audio');a.className='chat-audio';a.controls=true;a.preload='metadata';a.src=aud;cont.append(a);}d.append(im,cont);logs.append(d);scroll();}
-      function removeOptions(){logs.querySelectorAll('.opt-row').forEach(e=>e.remove());}
+      if(aud){const a=document.createElement('audio');a.className='chat-audio';a.controls=true;a.preload='metadata';a.src=aud;cont.append(a);}d.append(im,cont);logs.append(d);scroll();return cont;}
+      function removeOptions(){logs.querySelectorAll('.opt-row,.game-final-actions').forEach(e=>e.remove());}
       function disable(v){locked=v;input.disabled=v;send.disabled=v;}
-      function ask(){if(!active||!opened)return;pending=null;if(current>=C.quests.length){finish(true);return;}const q=C.quests[current];sound('ping');message('bot',q.q,q.img,q.aud);removeOptions();input.value='';disable(false);if(q.type==='choice'){area.style.display='none';const d=document.createElement('div');d.className='opt-row';for(let o of q.options){let b=document.createElement('button');b.className='opt-btn';b.innerHTML=rich(o);b.onclick=()=>answer(o);d.append(b);}logs.append(d);scroll();}else area.style.display='flex';}
-      function answer(v){if(!active||locked||!opened||current>=C.quests.length||!String(v).trim())return;
-        if(C.timer&&Date.now()>=deadline){finish(false);return;}disable(true);removeOptions();let ok=String(v).trim().toLowerCase()===C.quests[current].a.trim().toLowerCase();if(ok)correct++;else wrong++;sound(ok?'correct':'wrong');message('user',v,null,null,ok);current++;if(current===C.quests.length){finish(true);return;}const id=seq;pending=setTimeout(()=>{if(id===seq)ask();},600);}
-      function tick(){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');if(!remaining)finish(false);}
-      function finish(completed){if(!active)return;active=false;disable(true);clearInterval(iv);clearTimeout(pending);pending=null;area.style.display='none';removeOptions();let note=!completed?C.lose:correct===C.quests.length?C.winAll:correct>C.quests.length/2?C.winHalf:C.lose;message('bot',(completed?'':C.ui.timeout+'\n')+C.ui.result.replace('{c}',correct).replace('{w}',wrong)+'\n\n'+note);sound('ping');}
-      function start(){seq++;clearInterval(iv);clearTimeout(pending);pending=null;current=0;correct=0;wrong=0;active=true;logs.replaceChildren();timer.style.display=C.timer?'block':'none';if(C.timer){deadline=Date.now()+C.minutes*60000;tick();iv=setInterval(tick,250);}ask();}
-      function open(){if(opened)return;opened=true;ring.hidden=true;win.classList.add('open');sound('click');if(!active)start();else{if(C.timer){deadline=Date.now()+remaining*1000;tick();iv=setInterval(tick,250);}if(locked)ask();}}
-      function shut(){if(!opened)return;opened=false;win.classList.remove('open');ring.hidden=false;ring.focus();clearInterval(iv);clearTimeout(pending);pending=null;logs.querySelectorAll('audio').forEach(a=>a.pause());if(C.timer&&active)remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));}
-      function destroy(){seq++;active=false;opened=false;clearInterval(iv);clearTimeout(pending);logs.querySelectorAll('audio').forEach(a=>a.pause());for(const a of Object.values(sounds))a.pause();ring.onclick=null;close.onclick=null;send.onclick=null;input.onkeydown=null;win.classList.remove('open');ring.hidden=false;}
+      const norm=s=>String(s??'').trim().toLowerCase();
+      function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}if(a.length>1&&a.every((x,i)=>x===i))a.push(a.shift());return a;}
+      function btn(t,fn,style='opt-btn'){const b=document.createElement('button');b.type='button';b.className=style;b.innerHTML=rich(t);b.onclick=fn;return b;}
+      function instruction(d,t){const p=document.createElement('div');p.className='task-instruction';p.textContent=t;d.append(p);}
+      function controls(d,check,reset){const row=document.createElement('div');row.className='answer-controls';const a=btn(C.ui.clear,reset,'game-btn'),b=btn(C.ui.check,check,'game-btn');b.disabled=true;row.append(a,b);d.append(row);return b;}
+      function ask(){if(!active||!opened)return;pending=null;if(current>=queue.length){finish(true);return;}const qi=queue[current],q=C.quests[qi];heroIndex=speaker(q,qi);setPose('talk');clearTimeout(talkTimer);const turn=seq,question=current;talkTimer=setTimeout(()=>{if(opened&&active&&!locked&&seq===turn&&current===question&&phase==='talk')setPose('idle');},1000);progress.textContent=(current+1)+' / '+queue.length;sound('ping');message('bot',q.q,q.img,q.aud,null,'talk');removeOptions();input.value='';disable(false);area.style.display='none';
+       if(['text','blank','audio'].includes(q.type)){if(q.type==='audio'&&!q.q)message('bot',C.ui.listen);area.style.display='flex';return;}
+       const d=document.createElement('div');d.className='opt-row';logs.append(d);
+       if(q.type==='choice'){for(let o of q.options)d.append(btn(o,()=>answer(o,norm(o)===norm(q.a))));}
+       else if(q.type==='multi'){instruction(d,C.ui.multi);let picked=new Set(),buttons=[];let ck;
+        function update(){buttons.forEach((b,i)=>{b.classList.toggle('selected',picked.has(i));b.setAttribute('aria-pressed',String(picked.has(i)));});ck.disabled=!picked.size;}
+        q.options.forEach((o,i)=>{let b=btn(o,()=>{if(locked)return;picked.has(i)?picked.delete(i):picked.add(i);update();});buttons.push(b);d.append(b);});
+        ck=controls(d,()=>{let values=[...picked].map(i=>q.options[i]),wanted=new Set(q.answers.map(norm)),actual=new Set(values.map(norm));answer(values.join('\n'),actual.size===wanted.size&&[...actual].every(x=>wanted.has(x)));},()=>{picked.clear();update();});update();
+       }else if(q.type==='order'){instruction(d,C.ui.order);let result=[],pool=document.createElement('div'),target=document.createElement('div'),ck;pool.className='choice-pool';target.className='chosen-order';d.append(target,pool);let order=shuffle(q.options.map((_,i)=>i));
+         function draw(){target.replaceChildren();pool.replaceChildren();result.forEach((i,j)=>target.append(btn(q.options[i],()=>{result.splice(j,1);draw();},'opt-btn selected')));order.filter(i=>!result.includes(i)).forEach(i=>pool.append(btn(q.options[i],()=>{result.push(i);draw()})));ck.disabled=result.length!==q.options.length;}
+         ck=controls(d,()=>answer(result.map(i=>q.options[i]).join(' → '),result.every((x,i)=>x===i)),()=>{result=[];draw()});draw();
+       }else if(q.type==='match'){instruction(d,C.ui.match);let assign=Array(q.pairList.length).fill(null),selectedLeft=0,rows=document.createElement('div'),pool=document.createElement('div'),ck;pool.className='match-choices';d.append(rows,pool);const order=shuffle(q.pairList.map((_,i)=>i));
+         function draw(){rows.replaceChildren();pool.replaceChildren();q.pairList.forEach((pair,i)=>{let r=document.createElement('div');r.className='match-row';let l=btn(pair[0],()=>{selectedLeft=i;draw()},'opt-btn'+(selectedLeft===i?' selected':''));let right=btn(assign[i]===null?'· · ·':q.pairList[assign[i]][1],()=>{assign[i]=null;selectedLeft=i;draw()},'opt-btn');r.append(l,right);rows.append(r);});order.filter(i=>!assign.includes(i)).forEach(i=>pool.append(btn(q.pairList[i][1],()=>{assign[selectedLeft]=i;let next=assign.findIndex(x=>x===null);if(next>=0)selectedLeft=next;draw()})));ck.disabled=assign.some(x=>x===null);}
+         ck=controls(d,()=>answer(q.pairList.map((p,i)=>p[0]+' → '+q.pairList[assign[i]][1]).join('\n'),assign.every((v,i)=>v===i)),()=>{assign.fill(null);selectedLeft=0;draw()});draw();
+       }scroll();
+      }
+      function answer(v,ok){if(!active||locked||!opened||current>=queue.length||!String(v).trim())return;
+        if(C.timer&&Date.now()>=deadline){finish(false);return;}const q=C.quests[queue[current]];if(ok===undefined)ok=norm(v)===norm(q.a);
+        disable(true);removeOptions();area.style.display='none';if(ok)correct++;else{wrong++;miss.push(queue[current]);}sound(ok?'correct':'wrong');message('user',v,null,null,ok);setPose(ok?'correct':'wrong');
+        let reply=ok?(q.correctReply||(C.mode==='dialogue'?C.good:'')):(q.wrongReply||(C.mode==='dialogue'?C.bad:''));if(reply)message('bot',reply,null,null,null,ok?'correct':'wrong');current++;
+        const id=seq;pending=setTimeout(()=>{if(id!==seq||!opened||!active)return;setPose('idle');if(current>=queue.length)finish(true);else ask();},Math.max(300,C.delay*1000));
+      }
+      function tick(){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');if(!remaining){if(current>=queue.length)finish(true);else finish(false);}}
+      function finish(completed){if(!active)return;active=false;disable(true);clearInterval(iv);clearTimeout(pending);pending=null;area.style.display='none';removeOptions();const notDone=queue.length-current;let note=!completed?C.lose:correct===queue.length?C.winAll:correct>queue.length/2?C.winHalf:C.lose;setPose(completed&&correct>queue.length/2?'correct':'wrong');let result=C.ui.result.replace('{c}',correct).replace('{w}',wrong)+(notDone?'\n'+C.ui.unanswered.replace('{n}',notDone):'');
+        if(!round){initial={correct,wrong,total:queue.length};message('bot',(completed?'':C.ui.timeout+'\n')+result+'\n\n'+note,null,null,null,phase);}else message('bot',C.ui.retryResult.replace('{c}',correct).replace('{t}',queue.length)+'\n'+C.ui.result.replace('{c}',initial.correct).replace('{w}',initial.wrong)+(notDone?'\n'+C.ui.unanswered.replace('{n}',notDone):''),null,null,null,phase);
+        sound('ping');progress.textContent=current+' / '+queue.length;const actions=document.createElement('div');actions.className='opt-row game-final-actions';
+        if(C.retry&&miss.length)actions.append(btn(C.ui.retry,()=>{round++;start([...new Set(miss)],true)},'game-btn'));
+        actions.append(btn(C.ui.start,()=>{round=0;initial=null;start(C.quests.map((_,i)=>i))},'game-btn'));logs.append(actions);scroll();}
+      function start(list=C.quests.map((_,i)=>i),retry=false){seq++;clearInterval(iv);clearTimeout(pending);pending=null;queue=list;current=0;correct=0;wrong=0;miss=[];active=true;logs.replaceChildren();timer.style.display=C.timer?'block':'none';if(C.timer){deadline=Date.now()+C.minutes*60000;tick();iv=setInterval(tick,250);}if(retry)message('bot',C.ui.retryTitle);ask();}
+      function showPicker(){if(!picker){picker=document.createElement('div');picker.className='hero-picker';picker.setAttribute('aria-label',C.ui.choose);for(let [i,h] of C.heroes.entries()){let b=document.createElement('button');let im=document.createElement('img');im.src=pose(h,'idle');im.alt='';let t=document.createElement('span');t.textContent=name(h,i);b.append(im,t);b.onclick=()=>{selected=i;launch();};picker.append(b);}root.append(picker);}picker.hidden=false;ring.hidden=true;}
+      function launch(){if(picker)picker.hidden=true;opened=true;ring.hidden=true;win.classList.add('open');sound('click');if(!active){round=0;initial=null;start();}else{if(C.timer){deadline=Date.now()+remaining*1000;tick();if(active)iv=setInterval(tick,250);}if(locked&&active){if(current>=queue.length)finish(true);else ask();}}}
+      function open(){if(opened)return;if(C.heroMode==='select'&&C.heroes.length>1&&!active){showPicker();return;}launch();}
+      function shut(){if(!opened)return;opened=false;clearTimeout(talkTimer);if(active&&!locked)setPose('idle');win.classList.remove('open');ring.hidden=false;ring.focus();clearInterval(iv);clearTimeout(pending);pending=null;logs.querySelectorAll('audio').forEach(a=>a.pause());if(C.timer&&active)remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));}
+      function destroy(){seq++;active=false;opened=false;clearInterval(iv);clearTimeout(pending);clearTimeout(talkTimer);logs.querySelectorAll('audio').forEach(a=>a.pause());for(const a of Object.values(sounds))a.pause();picker?.remove();ring.onclick=null;close.onclick=null;send.onclick=null;input.onkeydown=null;win.classList.remove('open');ring.hidden=false;}
       ring.onclick=open;close.onclick=shut;send.onclick=()=>answer(input.value);input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();answer(input.value);}};return {open,destroy};
     }
-    function startPreview(){try{preview=mountGame($('preview-box'),dataFor());preview.open();}catch(e){status(e.message);}}
+    function startPreview(){try{if(preview)preview.destroy();preview=mountGame($('preview-box').querySelector('.widget-wrapper'),dataFor());preview.open();}catch(e){status(e.message);}}
+    $('btn-preview').onclick=startPreview;$('btn-preview-reset').onclick=()=>{updateIdle();status('Предпросмотр сброшен.');};
+    $('btn-device').onclick=()=>{let phone=$('stage-surround').classList.toggle('phone');$('btn-device').textContent=phone?'▣ Компьютер':'▣ Телефон';};
+    $('btn-full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage-surround').requestFullscreen();}catch{status('Полноэкранный режим недоступен.');}};
     const appStyle=document.querySelector('style').textContent;
     const markup=document.querySelector('.widget-wrapper').outerHTML.replace(/\s+id="[^"]+"/g,'');
-    function makeHTML(){const data=dataFor();const css=appStyle+'\nhtml,body{margin:0;padding:0;width:100%;height:100%;min-height:0;background:transparent;overflow:hidden}body{display:block;color:#EAE2FF;font-family:Arial,sans-serif}.widget-wrapper{width:100%;height:100%;overflow:hidden}.chat-window{width:98%;height:98%}.chat-messages{overscroll-behavior:contain}.chat-header{flex-shrink:0}.avatar-ring{max-width:95%;max-height:95%}.opt-row{margin-left:30px}.avatar-ring[hidden]{display:none}';
+    function makeHTML(){const data=dataFor();const css=appStyle+'\nhtml,body{margin:0;padding:0;width:100%;height:100%;min-height:0;background:transparent;overflow:hidden}body{display:block;color:#EAE2FF;font-family:Arial,sans-serif;background:transparent}.widget-wrapper{width:100%;height:100%;overflow:hidden}.chat-window{width:98%;height:98%}.chat-messages{overscroll-behavior:contain}.chat-header{flex-shrink:0}.avatar-ring{max-width:95%;max-height:95%}.opt-row{margin-left:30px}.avatar-ring[hidden]{display:none}';
     return '<!doctype html><html lang="'+data.lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Гальмиз Мария Александровна"><title>Говорящий аватар</title><style>'+css+'</style></head><body>'+markup+'<script>(' + mountGame.toString() + ')(document.querySelector(".widget-wrapper"),'+JSON.stringify(data).replace(/</g,'\\u003c')+');<\/script></body></html>';}
     function bytes64(arr){let s='';for(let i=0;i<arr.length;i+=0x6000)s+=String.fromCharCode(...arr.subarray(i,i+0x6000));return btoa(s);}
     async function genCode(compact){let html=makeHTML(),doc=html;if(compact){if(!globalThis.CompressionStream)throw Error('В этом браузере сжатие недоступно. Используйте обычный код или Chrome.');let z=new Uint8Array(await new Response(new Blob([html]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());doc='<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style><script>(async()=>{try{let b=Uint8Array.from(atob("'+bytes64(z)+'"),c=>c.charCodeAt(0)),h=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text();document.open();document.write(h);document.close()}catch(e){document.body.textContent="Не удалось распаковать игру / Unable to open game"}})()<\/script>';}return '<iframe title="Говорящий аватар" style="border:0;width:100%;height:100%;display:block;background:transparent" allow="autoplay" srcdoc="'+esc(doc)+'"></iframe>';}
@@ -353,11 +380,8 @@
     $('btn-copy').onclick=()=>copyCode(false);$('btn-light').onclick=()=>copyCode(true);$('btn-code-file').onclick=async()=>{try{const rev=revision,code=lastCode||await genCode(compactMode);if(rev!==revision)throw Error('Проект изменился. Повторите скачивание.');download('Govorjashchij-avatar-Genially.txt',code,'text/plain;charset=utf-8');status('Код скачан.');}catch(e){status(e.message);}};
     $('btn-html').onclick=()=>{try{download('Govorjashchij-avatar.html',makeHTML(),'text/html;charset=utf-8');status('HTML готов к запуску без интернета.');}catch(e){status(e.message);}};
     $('btn-save').onclick=()=>save(true);$('btn-download-project').onclick=()=>{download('Govorjashchij-avatar.json',JSON.stringify(project,null,2),'application/json');status('JSON-проект скачан.');};
-    $('btn-load').onclick=()=>$('project-file').click();$('project-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const p=normalize(JSON.parse(await f.text()));await Promise.all([validateImage(p.avatar),...p.quests.flatMap(q=>[q.img?validateImage(q.img):null,q.aud?validateAudio(q.aud):null].filter(Boolean))]);project=p;changed();applyProject();status('Проект загружен.');}catch(e){status('Проект не загружен: '+e.message);}};
+    $('btn-load').onclick=()=>$('project-file').click();$('project-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const p=normalize(JSON.parse(await f.text()));await checkAllMedia(p);project=p;changed();applyProject();status('Проект загружен.');}catch(e){status('Проект не загружен: '+e.message);}};
     $('btn-reset').onclick=()=>{if(confirm('Создать новый проект? Сначала скачайте JSON, если нужно сохранить текущий.')){project=defaultProject();changed();applyProject();status('Создан новый проект.');}};
-    $('inp-img').onchange=e=>{media(e.target.files[0],project,'avatar','image');e.target.value='';};
-    for(const [id,key] of [['inp-name','name'],['inp-accent','accent'],['inp-timer-min','minutes'],['inp-win-all','winAll'],['inp-win-half','winHalf'],['inp-lose','lose']])$(id).oninput=()=>{project[key]=key==='minutes'?Math.max(1,Math.min(30,Number($(id).value)||5)):$(id).value;changed();if(['name','accent'].includes(key)&&!preview)updateIdle();};
-    $('inp-timer-on').onchange=()=>{project.timer=$('inp-timer-on').checked;changed();};
     window.__avatar={getProject:()=>structuredClone(project),makeHTML,genCode,save,normalize};
     applyProject();loadSaved();
 </script>
