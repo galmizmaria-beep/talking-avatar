@@ -1,0 +1,16 @@
+name: Avatar field design check
+on:
+  push:
+    branches: [avatar-42-test]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save playwright@1.51.1
+      - run: node tests/avatar42.cjs
