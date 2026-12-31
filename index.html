@@ -186,12 +186,23 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 .resize-handle{bottom:3px;right:3px;cursor:nwse-resize;padding:6px}
 .widget-wrapper .chat-window.layout-edit{outline:2px dashed #7ee6a5;outline-offset:-2px}
 
+
+/* 4.1: answers remain visible in two separate columns. A badge marks the pair, not correctness. */
+.match-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(7px,2vw,20px);width:100%;align-items:start}
+.match-column{display:flex;flex-direction:column;gap:8px;min-width:0}
+.match-column .opt-btn{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;width:100%;min-width:0;padding:10px 24px;overflow-wrap:anywhere;white-space:normal}
+.match-column .opt-btn.matched{border:2px solid var(--button-color);box-shadow:inset 0 0 0 1px var(--button-color)}
+.match-column .opt-btn[data-pair]::before{content:attr(data-pair);display:grid;place-items:center;position:absolute;left:4px;top:50%;transform:translateY(-50%);width:19px;height:19px;border-radius:50%;border:1px solid var(--button-color);background:#fffaf0;color:#29221b;font-size:12px;font-weight:bold}
+.widget-wrapper .opt-btn.selected{outline:2px solid var(--button-color);outline-offset:-2px;box-shadow:inset 0 0 0 2px var(--button-color);filter:brightness(.91)}
+.widget-wrapper .opt-btn:focus-visible,.widget-wrapper .game-btn:focus-visible{outline:3px solid var(--button-color);outline-offset:1px}
+@media(max-width:600px){.opt-row.match-task{margin-left:0;max-width:100%}.match-grid{gap:7px}.match-column{gap:6px}.match-column .opt-btn{min-height:40px;padding:8px 17px;font-size:clamp(12px,calc(var(--game-size)*.78),16px)}.match-column .opt-btn[data-pair]::before{width:15px;height:15px;left:2px;font-size:10px}}
+
 </style>
 </head>
 <body>
 
 <div id="editor-container">
-<header class="studio-head"><div class="brand-icon">◈</div><div><h1>Говорящий аватар <small>4.0</small></h1><p>Креативные уроки · студия интерактивных диалогов</p></div><span class="live-pill">● РЕДАКТОР</span></header>
+<header class="studio-head"><div class="brand-icon">◈</div><div><h1>Говорящий аватар <small>4.1</small></h1><p>Креативные уроки · студия интерактивных диалогов</p></div><span class="live-pill">● РЕДАКТОР</span></header>
 <div class="studio-grid">
 <aside class="settings">
 <nav class="tabs" aria-label="Разделы редактора">
@@ -397,9 +408,27 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
        }else if(q.type==='order'){instruction(d,C.ui.order);let result=[],pool=document.createElement('div'),target=document.createElement('div'),ck;pool.className='choice-pool';target.className='chosen-order';d.append(target,pool);let order=shuffle(q.options.map((_,i)=>i));
          function draw(){target.replaceChildren();pool.replaceChildren();result.forEach((i,j)=>target.append(btn(q.options[i],()=>{result.splice(j,1);draw();},'opt-btn selected')));order.filter(i=>!result.includes(i)).forEach(i=>pool.append(btn(q.options[i],()=>{result.push(i);draw()})));ck.disabled=result.length!==q.options.length;}
          ck=controls(d,()=>answer(result.map(i=>q.options[i]).join(' → '),result.every((x,i)=>x===i)),()=>{result=[];draw()});draw();
-       }else if(q.type==='match'){instruction(d,C.ui.match);let assign=Array(q.pairList.length).fill(null),selectedLeft=0,rows=document.createElement('div'),pool=document.createElement('div'),ck;pool.className='match-choices';d.append(rows,pool);const order=shuffle(q.pairList.map((_,i)=>i));
-         function draw(){rows.replaceChildren();pool.replaceChildren();q.pairList.forEach((pair,i)=>{let r=document.createElement('div');r.className='match-row';let l=btn(pair[0],()=>{selectedLeft=i;draw()},'opt-btn'+(selectedLeft===i?' selected':''));let right=btn(assign[i]===null?'· · ·':q.pairList[assign[i]][1],()=>{assign[i]=null;selectedLeft=i;draw()},'opt-btn');r.append(l,right);rows.append(r);});order.filter(i=>!assign.includes(i)).forEach(i=>pool.append(btn(q.pairList[i][1],()=>{assign[selectedLeft]=i;let next=assign.findIndex(x=>x===null);if(next>=0)selectedLeft=next;draw()})));ck.disabled=assign.some(x=>x===null);}
-         ck=controls(d,()=>answer(q.pairList.map((p,i)=>p[0]+' → '+q.pairList[assign[i]][1]).join('\n'),assign.every((v,i)=>v===i)),()=>{assign.fill(null);selectedLeft=0;draw()});draw();
+       }else if(q.type==='match'){
+         d.classList.add('match-task');instruction(d,C.ui.match);
+         const assign=Array(q.pairList.length).fill(null), leftButtons=[], rightButtons=new Map();
+         let selectedLeft=0,ck;
+         const grid=document.createElement('div'),left=document.createElement('div'),right=document.createElement('div');
+         grid.className='match-grid';left.className='match-column match-left-column';right.className='match-column match-right-column';
+         grid.append(left,right);d.append(grid);
+         function mark(b,pair,active){b.classList.toggle('selected',active);b.classList.toggle('matched',pair!==null);b.setAttribute('aria-pressed',String(active||pair!==null));if(pair===null)delete b.dataset.pair;else b.dataset.pair=String(pair+1);}
+         function refresh(){leftButtons.forEach((b,i)=>mark(b,assign[i]===null?null:i,selectedLeft===i));rightButtons.forEach((b,j)=>{const owner=assign.indexOf(j);mark(b,owner<0?null:owner,false)});ck.disabled=assign.some(x=>x===null);}
+         q.pairList.forEach((pair,i)=>{const b=btn(pair[0],()=>{selectedLeft=i;refresh()});b.setAttribute('aria-label',pair[0]);leftButtons.push(b);left.append(b)});
+         for(const j of shuffle(q.pairList.map((_,i)=>i))){
+           const b=btn(q.pairList[j][1],()=>{
+             if(locked)return;
+             const owner=assign.indexOf(j);
+             if(selectedLeft===null){if(owner>=0){assign[owner]=null;selectedLeft=owner;}else return;}
+             else if(owner===selectedLeft){assign[selectedLeft]=null;}
+             else {if(owner>=0)assign[owner]=null;assign[selectedLeft]=j;const next=assign.findIndex(x=>x===null);selectedLeft=next<0?null:next;}
+             refresh();
+           });b.setAttribute('aria-label',q.pairList[j][1]);rightButtons.set(j,b);right.append(b);
+         }
+         ck=controls(d,()=>answer(q.pairList.map((p,i)=>p[0]+' → '+q.pairList[assign[i]][1]).join('\n'),assign.every((v,i)=>v===i)),()=>{assign.fill(null);selectedLeft=0;refresh()});refresh();
        }scroll();
       }
       function answer(v,ok,botOnly=false){if(!active||locked||!opened||current>=queue.length||(!botOnly&&!String(v).trim()))return;
