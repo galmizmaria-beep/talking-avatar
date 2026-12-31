@@ -1,0 +1,15 @@
+name: Avatar 4 browser checks
+on:
+  push:
+    branches: [avatar-4-test]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/avatar4-check.cjs
