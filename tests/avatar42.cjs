@@ -7,7 +7,7 @@ await p.goto('http://127.0.0.1:8765');await p.waitForFunction(()=>window.__avata
 await p.locator('#btn-preview').click();await p.locator('[data-tab=design]').click();
 const controls=[['Фон поля ввода ответа','#f1dcbe','inputBg'],['Цвет текста в поле ввода','#0f3050','inputInk'],['Рамка поля ввода','#6d340b','inputBorder'],['Фон нижней панели ввода','#b5ddc2','inputPanel']];
 for (let [name,val,key] of controls){await p.getByLabel(name,{exact:true}).fill(val);assert.equal(await p.evaluate(k=>window.__avatar.getProject().design[k],key),val);}
-await p.getByLabel('Непрозрачность нижней панели ввода',{exact:true}).fill('100');
+await p.locator('label').filter({hasText:'Непрозрачность нижней панели ввода'}).locator('input[type=range]').fill('100');
 let get=async f=>f.locator('.chat-input').evaluate(x=>{let s=getComputedStyle(x);return [s.backgroundColor,s.color,s.borderColor]});
 const exp=['rgb(241, 220, 190)','rgb(15, 48, 80)','rgb(109, 52, 11)'];
 assert.deepEqual(await get(p),exp);assert.equal(await p.locator('.widget-wrapper').evaluate(x=>getComputedStyle(x).getPropertyValue('--answer-panel-bg').trim()),'#b5ddc2');
