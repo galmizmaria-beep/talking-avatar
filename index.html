@@ -171,7 +171,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 .widget-wrapper .msg-bot .bubble{background-image:var(--hero-plaque);background-position:center;background-size:100% 100%}
 .widget-wrapper .msg-user .bubble{background-image:var(--student-plaque);background-position:center;background-size:100% 100%}
 .widget-wrapper .header-avatar,.widget-wrapper .msg-avatar,.widget-wrapper .avatar-ring,.widget-wrapper .avatar-ring img{border-radius:var(--avatar-radius)}
-.widget-wrapper[data-frame=ornate] .header-avatar,.widget-wrapper[data-frame=ornate] .msg-avatar,.widget-wrapper[data-frame=ornate] .avatar-ring{border:3px double var(--button-color)}.widget-wrapper[data-has-frame=yes] .header-avatar,.widget-wrapper[data-has-frame=yes] .msg-avatar,.widget-wrapper[data-has-frame=yes] .avatar-ring{border:6px solid transparent;border-image-source:var(--avatar-frame);border-image-slice:25%;border-image-repeat:stretch}
+.widget-wrapper[data-frame=ornate] .header-avatar,.widget-wrapper[data-frame=ornate] .msg-avatar,.widget-wrapper[data-frame=ornate] .avatar-ring{border:3px double var(--button-color)}
 .widget-wrapper .game-btn,.widget-wrapper .opt-btn,.widget-wrapper .send-btn{background-image:var(--button-image);background-position:center;background-size:100% 100%;background-repeat:no-repeat}
 .widget-wrapper[data-skin="letter"] .chat-window{border:3px double #95643c;box-shadow:0 6px 25px #51311c70,inset 0 0 42px #95643c44}
 .widget-wrapper[data-skin="letter"] .chat-header{background:#e2c99d;border-color:#95643c}
@@ -241,6 +241,16 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 .widget-wrapper:not([data-frame=square]) .avatar-ring img{border-radius:50%;clip-path:circle(50%)}
 .widget-wrapper .msg-user .msg-avatar{object-fit:cover}
 .widget-wrapper .header-avatar,.widget-wrapper .msg-avatar{box-sizing:border-box}
+.widget-wrapper .avatar-shell{position:relative;display:grid;place-items:center;flex:none;aspect-ratio:1;box-sizing:border-box;border-radius:var(--avatar-radius);overflow:hidden}
+.widget-wrapper .header-shell{width:var(--head-size);height:var(--head-size)}
+.widget-wrapper .message-shell{width:var(--msg-size);height:var(--msg-size)}
+.widget-wrapper .picker-shell{width:min(var(--ring-size),125px);height:min(var(--ring-size),125px)}
+.widget-wrapper .avatar-shell>img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.widget-wrapper .msg-user .message-shell>img{object-fit:cover}
+.widget-wrapper[data-has-frame=yes] :is(.avatar-shell,.avatar-ring){border:none;border-image:none}
+.widget-wrapper[data-has-frame=yes] :is(.avatar-shell,.avatar-ring)::after{content:"";position:absolute;inset:0;background-image:var(--avatar-frame);background-position:center;background-repeat:no-repeat;background-size:100% 100%;pointer-events:none;z-index:2}
+.widget-wrapper[data-has-frame=yes] :is(.avatar-shell,.avatar-ring)>img{border:0;border-image:none;width:84%;height:84%}
+@container avatarStage (max-width:600px) and (orientation:portrait){.widget-wrapper .message-shell{width:min(var(--msg-size),44px);height:min(var(--msg-size),44px)}}
 .widget-wrapper .close-btn[hidden]{display:none}
 .student-photo-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .student-photo-preview,.student-setup-photo{width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid currentColor;flex-shrink:0}
@@ -261,7 +271,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 <body>
 
 <div id="editor-container">
-<header class="studio-head"><div class="brand-icon">◈</div><div><h1>Говорящий аватар <small>4.7</small></h1><p>Креативные уроки · студия интерактивных диалогов</p></div><span class="live-pill">● РЕДАКТОР</span></header>
+<header class="studio-head"><div class="brand-icon">◈</div><div><h1>Говорящий аватар <small>4.8</small></h1><p>Креативные уроки · студия интерактивных диалогов</p></div><span class="live-pill">● РЕДАКТОР</span></header>
 <div class="studio-grid">
 <aside class="settings">
 <nav class="tabs" aria-label="Разделы редактора">
@@ -290,7 +300,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 <div class="game-cover" hidden><h2 class="game-cover-heading"></h2><button class="game-cover-play" type="button"><span></span></button></div>
 <button type="button" class="avatar-ring" id="prev-ring" aria-label="Открыть чат"><img id="prev-img-ring" alt=""></button>
 <div class="chat-window" id="prev-chat">
-<div class="chat-header"><div class="header-info"><img id="prev-img-head" class="header-avatar" alt=""><span id="prev-name">Аватар</span></div><div class="game-progress"></div><div id="prev-timer" class="timer-display">00:00</div><button class="close-btn" aria-label="Закрыть чат">×</button></div>
+<div class="chat-header"><div class="header-info"><div class="avatar-shell header-shell"><img id="prev-img-head" class="header-avatar" alt=""></div><span id="prev-name">Аватар</span></div><div class="game-progress"></div><div id="prev-timer" class="timer-display">00:00</div><button class="close-btn" aria-label="Закрыть чат">×</button></div>
 <div class="chat-messages" id="prev-msgs"></div><div class="chat-input-area" id="prev-input-area"><input type="text" class="chat-input" id="prev-in" placeholder="Ваш ответ..."><button class="send-btn" aria-label="Отправить ответ"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button></div>
 </div></div></div>
 </div>
@@ -567,7 +577,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
       function scroll(){logs.scrollTop=logs.scrollHeight;}
       function message(role,txt,img,aud,ok,botPose='talk'){const d=document.createElement('div');d.className='message msg-'+role;const im=document.createElement('img');im.className='msg-avatar';im.src=role==='bot'?pose(getHero(),botPose):studentPhoto;im.alt='';const cont=document.createElement('div');cont.className='bubble-cont';const b=document.createElement('div');b.className='bubble';if((role==='bot'&&C.heroes.length>1)||(role==='user'&&studentName)){let who=document.createElement('span');who.className='task-instruction';who.textContent=role==='bot'?name(getHero(),heroIndex):studentName;cont.append(who);}b.innerHTML=rich(txt);if(role==='user'&&ok!=null&&C.mode!=='free'){if(C.mode==='quiz')b.style.backgroundColor=ok?'var(--correct-color)':'var(--wrong-color)';b.setAttribute('aria-label',(ok?C.ui.correct:C.ui.incorrect)+': '+txt);}cont.append(b);if(role==='user'&&ok!=null&&C.mode==='quiz'){const badge=document.createElement('span');badge.className='answer-verdict '+(ok?'verdict-correct':'verdict-wrong');badge.textContent=(ok?'✓ ':'✗ ')+(ok?C.ui.correct:C.ui.incorrect);cont.append(badge);}
       if(img){const md=document.createElement('div');md.className='chat-media';const i=document.createElement('img');i.src=img;i.alt='';i.onload=scroll;md.append(i);cont.append(md);}
-      if(aud){const a=document.createElement('audio');a.className='chat-audio';a.controls=true;a.preload='metadata';a.src=aud;cont.append(a);if(C.autoAudio){logs.querySelectorAll('audio').forEach(x=>x.pause());a.autoplay=true;}}d.append(im,cont);logs.append(d);scroll();return cont;}
+      if(aud){const a=document.createElement('audio');a.className='chat-audio';a.controls=true;a.preload='metadata';a.src=aud;cont.append(a);if(C.autoAudio){logs.querySelectorAll('audio').forEach(x=>x.pause());a.autoplay=true;}}const shell=document.createElement('div');shell.className='avatar-shell message-shell';shell.append(im);d.append(shell,cont);logs.append(d);scroll();return cont;}
       function removeOptions(){logs.querySelectorAll('.opt-row,.game-final-actions').forEach(e=>e.remove());}
       function disable(v){locked=v;input.disabled=v;send.disabled=v;}
       const norm=s=>String(s??'').trim().toLowerCase();
@@ -623,7 +633,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
         if(C.mode!=='free'&&C.retry&&miss.length)actions.append(btn(C.ui.retry,()=>{round++;start([...new Set(miss)],true)},'game-btn'));
         actions.append(btn(C.ui.start,()=>{round=0;initial=null;start(C.quests.map((_,i)=>i))},'game-btn'));logs.append(actions);scroll();}
       function start(list=C.quests.map((_,i)=>i),retry=false){seq++;clearInterval(iv);clearTimeout(pending);pending=null;queue=list;current=0;correct=0;wrong=0;miss=[];firstAttempts=new Set();solved=0;attempts=0;active=true;logs.replaceChildren();timer.style.display=C.timer?'block':'none';if(C.timer){deadline=Date.now()+C.minutes*60000;tick();iv=setInterval(tick,250);}if(retry)message('bot',C.ui.retryTitle);ask();}
-      function showPicker(){if(!picker){picker=document.createElement('div');picker.className='hero-picker';picker.setAttribute('aria-label',C.ui.choose);for(let [i,h] of C.heroes.entries()){let b=document.createElement('button');let im=document.createElement('img');im.src=pose(h,'idle');im.alt='';let t=document.createElement('span');t.textContent=name(h,i);b.append(im,t);b.onclick=()=>{selected=i;launch();};picker.append(b);}root.append(picker);}picker.hidden=false;ring.hidden=true;}
+      function showPicker(){if(!picker){picker=document.createElement('div');picker.className='hero-picker';picker.setAttribute('aria-label',C.ui.choose);for(let [i,h] of C.heroes.entries()){let b=document.createElement('button');let im=document.createElement('img');im.src=pose(h,'idle');im.alt='';let t=document.createElement('span');t.textContent=name(h,i);const shell=document.createElement('div');shell.className='avatar-shell picker-shell';shell.append(im);b.append(shell,t);b.onclick=()=>{selected=i;launch();};picker.append(b);}root.append(picker);}picker.hidden=false;ring.hidden=true;}
       function launch(){if(picker)picker.hidden=true;opened=true;ring.hidden=true;win.classList.add('open');sound('click');if(!active){round=0;initial=null;start();}else{if(C.timer){deadline=Date.now()+remaining*1000;tick();if(active)iv=setInterval(tick,250);}if(locked&&active){if(current>=queue.length)finish(true);else ask();}}}
       function showSetup(){if(setup){setup.hidden=false;return;}setup=document.createElement('form');setup.className='student-setup';let title=document.createElement('strong');title.textContent=C.ui.studentName;let n=document.createElement('input');n.type='text';n.maxLength=80;n.placeholder=C.ui.studentName;let l=document.createElement('label');l.textContent=C.ui.studentPhoto;let f=document.createElement('input');f.type='file';f.accept='image/*';l.append(f);let photo=document.createElement('img');photo.src=studentPhoto;photo.className='student-setup-photo';photo.alt='';let st=document.createElement('span');st.className='task-instruction';let b=btn(C.ui.begin,()=>{},'game-btn');b.type='submit';setup.append(title,n,photo,l,st,b);f.onchange=()=>{let file=f.files[0];if(!file)return;b.disabled=true;let reader=new FileReader();reader.onload=()=>{let im=new Image();im.onload=()=>{studentPhoto=reader.result;photo.src=studentPhoto;b.disabled=false;st.textContent='✓';};im.onerror=()=>{b.disabled=false;st.textContent='×';};im.src=reader.result;};reader.onerror=()=>{b.disabled=false;st.textContent='×';};reader.readAsDataURL(file);};setup.onsubmit=e=>{e.preventDefault();if(b.disabled)return;studentName=n.value.trim()||C.ui.student;studentDone=true;setup.remove();setup=null;open();};root.append(setup);ring.hidden=true;}function open(){if(opened)return;cover.hidden=true;if(!studentDone){showSetup();return;}if(C.heroMode==='select'&&C.heroes.length>1&&!active){showPicker();return;}launch();}
       function shut(){if(!opened||C.startMode==='chat')return;opened=false;clearTimeout(talkTimer);if(active&&!locked)setPose('idle');win.classList.remove('open');cover.hidden=!C.titleScreen?.enabled;ring.hidden=!cover.hidden;(cover.hidden?ring:coverPlay).focus();clearInterval(iv);clearTimeout(pending);pending=null;logs.querySelectorAll('audio').forEach(a=>a.pause());if(C.timer&&active)remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));}
