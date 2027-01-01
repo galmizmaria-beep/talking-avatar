@@ -232,6 +232,9 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
  .opt-row.match-task{margin-left:0;max-width:100%}
  .match-column .opt-btn{padding:8px 17px;font-size:clamp(12px,calc(var(--game-size)*.8),18px)}
 }
+/* History controls are editor-only (the game markup does not contain them). */
+.history-btn:disabled{opacity:.42;cursor:not-allowed;filter:none;box-shadow:none}
+.history-btn:not(:disabled){color:#eae2ff;border-color:#9072b2}
 /* 4.6: truly circular uploaded borders and photos; square remains an explicit style. */
 .widget-wrapper .avatar-ring{width:min(var(--ring-size),95cqw,95cqh);height:min(var(--ring-size),95cqw,95cqh);aspect-ratio:1;box-sizing:border-box;overflow:hidden}
 .widget-wrapper:not([data-frame=square]) :is(.avatar-ring,.header-avatar,.msg-avatar,.hero-picker img){border-radius:50%;clip-path:circle(50%);aspect-ratio:1}
@@ -258,7 +261,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 <body>
 
 <div id="editor-container">
-<header class="studio-head"><div class="brand-icon">◈</div><div><h1>Говорящий аватар <small>4.6</small></h1><p>Креативные уроки · студия интерактивных диалогов</p></div><span class="live-pill">● РЕДАКТОР</span></header>
+<header class="studio-head"><div class="brand-icon">◈</div><div><h1>Говорящий аватар <small>4.7</small></h1><p>Креативные уроки · студия интерактивных диалогов</p></div><span class="live-pill">● РЕДАКТОР</span></header>
 <div class="studio-grid">
 <aside class="settings">
 <nav class="tabs" aria-label="Разделы редактора">
@@ -278,7 +281,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 <main class="preview-main">
 <div class="preview-head"><div><strong>Живой предпросмотр <span class="preview-aspect" id="preview-aspect">16:9</span></strong><span>Изменения видны сразу · тестируйте готовый диалог</span></div><div class="preview-modes"><button id="btn-preview" class="tool-btn primary">▶ Тестировать</button><button id="btn-preview-reset" class="tool-btn" title="Сброс теста">↻</button><button id="btn-device" class="tool-btn">▣ Телефон</button><button id="btn-full" class="tool-btn">⛶</button></div></div>
 <div class="toolbar" aria-label="Проект и экспорт">
-<button id="btn-reset" class="tool-btn">＋ Новый</button><button id="btn-load" class="tool-btn">📂 Загрузить JSON</button><button id="btn-save" class="tool-btn">💾 Сохранить</button><button id="btn-download-project" class="tool-btn">⬇ JSON</button><button id="btn-html" class="tool-btn">⬇ HTML</button><button id="btn-copy" class="tool-btn">Скопировать код</button><button id="btn-light" class="tool-btn primary">Облегчить код</button><button id="btn-code-file" class="tool-btn">⬇ Код</button><input id="project-file" type="file" accept=".json,application/json" hidden>
+<button id="btn-undo" type="button" class="tool-btn history-btn" title="Отменить действие (Ctrl/⌘ Z)" aria-label="Отменить действие" disabled>↶ Отменить</button><button id="btn-redo" type="button" class="tool-btn history-btn" title="Вернуть действие (Ctrl/⌘ Shift Z)" aria-label="Вернуть действие" disabled>↷ Вернуть</button><button id="btn-reset" class="tool-btn">＋ Новый</button><button id="btn-load" class="tool-btn">📂 Загрузить JSON</button><button id="btn-save" class="tool-btn">💾 Сохранить</button><button id="btn-download-project" class="tool-btn">⬇ JSON</button><button id="btn-html" class="tool-btn">⬇ HTML</button><button id="btn-copy" class="tool-btn">Скопировать код</button><button id="btn-light" class="tool-btn primary">Облегчить код</button><button id="btn-code-file" class="tool-btn">⬇ Код</button><input id="project-file" type="file" accept=".json,application/json" hidden>
 </div>
 <div class="status"><button type="button" class="tool-btn" id="btn-measure-code">Размер проекта и кода</button> <span id="size-report" aria-live="polite">Рассчитайте размер перед экспортом.</span></div>
 <div id="save-status" class="status" role="status" aria-live="polite">Готово к работе</div>
@@ -410,11 +413,25 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
       return d;}
     const status=t=>$('save-status').textContent=t;
     function invalidate(){revision++;lastCode='';$('output-code').value='';$('size-report').textContent='Размер изменился. Рассчитайте перед экспортом.';}
-    function changed(){invalidate();if(tab==='design'&&preview)theme($('preview-box').querySelector('.widget-wrapper'),project.design);else updateIdle();clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),500);}
+    // History retains immutable media strings by reference rather than duplicating their bytes.
+    const HISTORY_LIMIT=50;
+    function cloneState(v){if(Array.isArray(v))return v.map(cloneState);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,cloneState(x)]));return v;}
+    function sameState(a,b){if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&sameState(a[k],b[k]));}
+    let historyPast=[],historyFuture=[],historyCurrent=cloneState(project),historyGroup=null,historyTime=0;
+    function historyButtons(){$('btn-undo').disabled=!historyPast.length;$('btn-redo').disabled=!historyFuture.length;}
+    function endHistoryGroup(el){if(!el||historyGroup===el)historyGroup=null;}
+    function resetHistory(){historyPast=[];historyFuture=[];historyCurrent=cloneState(project);historyGroup=null;historyButtons();}
+    function recordHistory(group=null){if(sameState(historyCurrent,project))return false;const now=Date.now(),continuous=group&&['range','color'].includes(group.type);const merge=group&&historyGroup===group&&(continuous||now-historyTime<1500);if(!merge){historyPast.push(historyCurrent);if(historyPast.length>HISTORY_LIMIT)historyPast.shift();}historyFuture=[];historyCurrent=cloneState(project);historyGroup=group;historyTime=now;historyButtons();return true;}
+    function autosave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),500);}
+    function changed(group=null){if(!recordHistory(group))return;invalidate();if(tab==='design'&&preview)theme($('preview-box').querySelector('.widget-wrapper'),project.design);else updateIdle();autosave();}
+    function restoreHistory(direction){endHistoryGroup();const from=direction==='undo'?historyPast:historyFuture,to=direction==='undo'?historyFuture:historyPast;if(!from.length)return;to.push(historyCurrent);historyCurrent=from.pop();project=cloneState(historyCurrent);invalidate();const panel=document.querySelector('.panel-scroll'),scroll=panel.scrollTop;applyProject();panel.scrollTop=scroll;historyButtons();autosave();status(direction==='undo'?'Действие отменено.':'Действие возвращено.');}
+    $('btn-undo').onclick=()=>restoreHistory('undo');$('btn-redo').onclick=()=>restoreHistory('redo');
+    document.addEventListener('keydown',e=>{if(e.isComposing||e.altKey||!(e.ctrlKey||e.metaKey)||e.target.closest?.('.widget-wrapper,#output-code'))return;const key=e.key.toLowerCase();if(key==='z'||key==='y'){e.preventDefault();restoreHistory(key==='y'||e.shiftKey?'redo':'undo');}});
+    function groupInput(el){el.addEventListener('change',()=>endHistoryGroup(el));el.addEventListener('blur',()=>endHistoryGroup(el));return el;}
     let dbPromise;
     function database(){return dbPromise??=new Promise((resolve,reject)=>{const r=indexedDB.open('talking-avatar-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('projects');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
     async function save(manual){try{const db=await database();const snapshot=structuredClone(project);await new Promise((ok,no)=>{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(snapshot,'current');tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error);});if(manual)status('Проект сохранён в этом браузере. Для резервной копии скачайте JSON.');}catch(e){if(manual)status('Не удалось сохранить в браузере. Скачайте JSON.');}}
-    async function loadSaved(){try{const db=await database();let p=await new Promise((ok,no)=>{const r=db.transaction('projects').objectStore('projects').get('current');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});if(p&&revision===0){project=normalize(p);applyProject();status('Восстановлен последний проект.');}}catch{}}
+    async function loadSaved(){try{const db=await database();let p=await new Promise((ok,no)=>{const r=db.transaction('projects').objectStore('projects').get('current');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});if(p&&revision===0){project=normalize(p);resetHistory();applyProject();status('Восстановлен последний проект.');}}catch{}}
     // Lossless image optimization. Preserve pixel data, palettes, transparency, animation metadata, orientation and color profiles.
     const imageBytes=(src)=>Uint8Array.from(atob(src.slice(src.indexOf(',')+1)),c=>c.charCodeAt(0));
     const joinBytes=parts=>{let n=parts.reduce((a,b)=>a+b.length,0),out=new Uint8Array(n),off=0;for(let part of parts){out.set(part,off);off+=part.length;}return out;};
@@ -493,11 +510,11 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
       f.onchange=async()=>{let file=f.files[0];if(!file)return;try{let b=new Uint8Array(await file.arrayBuffer()),sig=ascii(b,0,4),ext={'wOFF':'woff','wOF2':'woff2','OTTO':'otf','\x00\x01\x00\x00':'ttf','true':'ttf'}[sig];if(!ext)throw Error('Используйте файл WOFF, WOFF2, TTF или OTF.');let font={name:file.name,data:'data:font/'+ext+';base64,'+bytes64(b)};await validateCustomFont(font);if(d!==project.design)return;d.customFont=font;d.font='AvatarCustomFont';changed();renderDesign();status('Шрифт загружен и будет встроен в экспорт ('+formatBytes(b.length)+').');}catch(e){if(d===project.design)status(e.message);}};
       if(d.customFont)row.append(mini('×',()=>{d.customFont=null;if(d.font==='AvatarCustomFont')d.font='Arial';changed();renderDesign();},'Удалить свой шрифт'));box.append(row,note);return box;}
     function label(text,el){const g=document.createElement('label');g.className='q-input-group';g.style.display='block';const n=document.createElement('span');n.className='q-label';n.textContent=text;g.append(n,el);return g;}
-    function field(v,fn,multi=false){let el=document.createElement(multi?'textarea':'input');el.className='q-inp';el.value=v;el.oninput=()=>{fn(el.value);changed()};return el;}
+    function field(v,fn,multi=false){let el=document.createElement(multi?'textarea':'input');el.className='q-inp';el.value=v;el.oninput=()=>{fn(el.value);changed(el)};return groupInput(el);}
     function select(v,options,fn){let e=document.createElement('select');e.className='q-inp';for(const [value,name] of options){let o=document.createElement('option');o.value=value;o.textContent=name;e.append(o);}e.value=v;e.onchange=()=>{fn(e.value);changed()};return e;}
     function flag(t,v,fn){let l=document.createElement('label');l.className='row';let el=document.createElement('input');el.type='checkbox';el.checked=v;el.onchange=()=>{fn(el.checked);changed()};l.append(el,document.createTextNode(t));return l;}
-    function slider(v,min,max,step,fn,suffix=''){let row=document.createElement('div');row.className='range-row';let e=document.createElement('input');e.type='range';e.min=min;e.max=max;e.step=step;e.value=v;let out=document.createElement('output');out.textContent=v+suffix;e.oninput=()=>{out.textContent=e.value+suffix;fn(Number(e.value));changed()};row.append(e,out);return row;}
-    function colorField(v,fn){let el=document.createElement('input');el.type='color';el.value=v;el.oninput=()=>{fn(el.value);changed()};return el;}
+    function slider(v,min,max,step,fn,suffix=''){let row=document.createElement('div');row.className='range-row';let e=document.createElement('input');e.type='range';e.min=min;e.max=max;e.step=step;e.value=v;let out=document.createElement('output');out.textContent=v+suffix;e.oninput=()=>{out.textContent=e.value+suffix;fn(Number(e.value));changed(e)};groupInput(e);row.append(e,out);return row;}
+    function colorField(v,fn){let el=document.createElement('input');el.type='color';el.value=v;el.oninput=()=>{fn(el.value);changed(el)};return groupInput(el);}
     function mini(t,fn,title=t){let b=document.createElement('button');b.type='button';b.textContent=t;b.title=title;b.setAttribute('aria-label',title);b.className='q-del';b.style.background='var(--border)';b.onclick=fn;return b;}
     function upload(target,key,type,title,render){let box=document.createElement('div');box.className='row';box.style.margin='0';let l=document.createElement('label');l.className='media-btn'+(target[key]?' active':'');l.textContent=title+(target[key]?' ✓':'');let f=document.createElement('input');f.type='file';f.accept=type+'/*';f.className='file-input';f.setAttribute('aria-label',title);f.onchange=()=>media(f.files[0],target,key,type,render);l.append(f);box.append(l);if(target[key])box.append(mini('×',()=>{target[key]=null;changed();render()},'Удалить '+title));return box;}
     const START_MODES=[['title','Титульный лист → чат'],['avatar','Аватар → чат по нажатию'],['chat','Сразу открытый чат']];
