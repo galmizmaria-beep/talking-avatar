@@ -119,7 +119,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 .brand-icon{width:42px;height:42px;display:grid;place-items:center;background:linear-gradient(145deg,#b182ff,#d44e9f);border-radius:13px;font-size:26px;color:white}
 .studio-head h1{font-size:20px;text-shadow:none;margin:0;text-align:left}.studio-head h1 small{font-size:11px;color:#c6a7ff}.studio-head p{font-size:11px;margin:5px 0;color:#baa9cc}
 .live-pill{margin-left:auto;font-size:11px;color:#bda4ef;font-weight:bold;letter-spacing:1px}
-.studio-grid{flex:1;min-height:0;display:grid;grid-template-columns: minmax(295px,340px) minmax(0,1fr)}
+.studio-grid{flex:1;min-height:0;display:grid;grid-template-columns: clamp(350px,27vw,410px) minmax(0,1fr)}
 .settings{display:flex;flex-direction:column;min-height:0;background:#20192c;border-right:1px solid #544262}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:13px;border-bottom:1px solid #433653}
 .tabs button,.tool-btn{border:1px solid #514064;background:#292039;border-radius:9px;color:#f2ebff;font-size:12px;font-weight:600;cursor:pointer;padding:10px 8px;white-space:nowrap;transition:.15s}
@@ -136,7 +136,15 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 .preview-head strong{display:block;font-size:19px;color:#fff}.preview-head span{display:block;color:#b9aaca;font-size:12px;margin-top:3px}
 .preview-modes,.toolbar{display:flex;flex-wrap:wrap;gap:7px}.toolbar{background:#251c33;border:1px solid #554363;border-radius:12px;padding:8px}
 .status{min-height:17px;font-size:12px;padding:0 3px;color:#c7b5ee}.stage-surround{display:flex;align-items:center;justify-content:center;flex:1;min-height:160px;min-width:0;overflow:hidden;border:1px solid #59466f;border-radius:16px;background-color:#21182c;background-image:radial-gradient(#5b456c 1px,transparent 1px);background-size:16px 16px;padding:12px}
-#preview-box{flex:1;margin:auto;max-width:100%;height:100%;border:0;border-radius:12px;background:transparent;overflow:hidden;min-height:0}.stage-surround.phone #preview-box{flex:none;width:min(390px,100%);height:100%;max-height:844px}
+/* The preview's actual game surface, not the surrounding workspace, is a slide. */
+#preview-box .layout-handle{font-size:calc(12px * var(--editor-handle-zoom,1));padding:calc(4px * var(--editor-handle-zoom,1)) calc(8px * var(--editor-handle-zoom,1))}
+#preview-box .resize-handle{padding:calc(6px * var(--editor-handle-zoom,1))}
+
+#preview-box{flex:none;margin:auto;max-width:100%;max-height:100%;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:transparent;overflow:hidden;min-height:0;min-width:0}
+.stage-surround.phone #preview-box{width:min(390px,100%);height:auto;aspect-ratio:9/16}
+.preview-aspect{display:inline-block!important;color:#d9c7f7!important;border:1px solid #6d5589;border-radius:6px;line-height:1;padding:3px 6px;margin-left:6px;font-size:10px!important;font-weight:600;vertical-align:middle}
+.stage-surround:fullscreen{width:100vw;height:100dvh;border:0;border-radius:0;padding:0}
+
 .export-code{flex:none;border:1px solid #49385d;border-radius:9px;padding:7px 10px;background:#251c33}.export-code summary{cursor:pointer;font-size:12px;color:#d9c7f7}.export-code textarea{height:60px;margin-top:6px}
 .widget-wrapper{--ring-size:90px;--head-size:36px;--msg-size:32px;--game-font:Arial,sans-serif;--game-size:17px;--chat-color:#120c1c;--chat-ink:#f2ecff;--bot-color:#2d253e;--bot-ink:#ffffff;--user-color:#f72585;--user-ink:#ffffff;--button-color:#a450f3;--button-ink:#fff;--bubble-alpha:1;font-family:var(--game-font);color:var(--chat-ink);overflow:hidden}
 .avatar-ring{width:min(var(--ring-size),95%);height:min(var(--ring-size),95%);background:var(--chat-color);border-color:var(--button-color)}
@@ -153,7 +161,8 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 .match-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:center}.match-row .opt-btn{text-align:center}.match-left{overflow-wrap:anywhere;padding:7px}.match-choices{display:flex;gap:7px;flex-wrap:wrap}
 .chat-input{font-family:var(--game-font);font-size:var(--game-size);color:var(--chat-ink);background:transparent;border-color:var(--button-color)}.send-btn{background:var(--button-color);color:var(--button-ink);flex-shrink:0}.send-btn svg{fill:currentColor}
 .hero-picker{display:flex;justify-content:center;align-content:center;gap:12px;flex-wrap:wrap;width:94%;max-height:90%;overflow:auto}.hero-picker button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:100px;border:1px solid var(--button-color);border-radius:12px;padding:10px;background:var(--chat-color);color:var(--chat-ink);font:inherit;cursor:pointer}.hero-picker img{width:min(var(--ring-size),125px);height:min(var(--ring-size),125px);object-fit:contain}.hero-picker[hidden]{display:none}
-@media(max-width:850px){#editor-container{height:auto;min-height:100dvh;overflow:visible}.studio-grid{display:flex;flex-direction:column;gap:0}.settings{max-height:54vh;min-height:330px;border-right:0;border-bottom:1px solid #554363}.preview-main{min-height:640px;height:85vh;padding:10px}.studio-head{padding:0 12px}.studio-head h1{font-size:16px}.live-pill{display:none}.stage-surround{min-height:320px}.preview-head strong{font-size:16px}.toolbar .tool-btn{padding:8px 6px;font-size:11px}.game-progress{font-size:10px}.chat-messages{padding:11px}.chat-header{padding:8px}.header-info{font-size:14px}.bubble{padding:8px 10px}.opt-row{margin-left:12px}}
+@media(max-width:850px){#editor-container{height:auto;min-height:100dvh;overflow:visible}.studio-grid{display:flex;flex-direction:column;gap:0}.settings{max-height:54vh;min-height:330px;border-right:0;border-bottom:1px solid #554363}.preview-main{min-height:640px;height:85vh;padding:10px}.studio-head{padding:0 12px}.studio-head h1{font-size:16px}.live-pill{display:none}.stage-surround{min-height:320px}.preview-head strong{font-size:16px}.toolbar .tool-btn{padding:8px 6px;font-size:11px}}
+@container avatarStage (max-width:850px) and (orientation:portrait){.game-progress{font-size:10px}.chat-messages{padding:11px}.chat-header{padding:8px}.header-info{font-size:14px}.bubble{padding:8px 10px}.opt-row{margin-left:12px}}
 
 
 .widget-wrapper{--window-radius:16px;--bubble-radius:15px;--avatar-radius:50%;--hero-plaque:none;--student-plaque:none;--avatar-frame:none;--button-image:none}
@@ -188,14 +197,14 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 
 
 /* 4.1: answers remain visible in two separate columns. A badge marks the pair, not correctness. */
-.match-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(7px,2vw,20px);width:100%;align-items:start}
+.match-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(7px,2cqw,20px);width:100%;align-items:start}
 .match-column{display:flex;flex-direction:column;gap:8px;min-width:0}
 .match-column .opt-btn{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;width:100%;min-width:0;padding:10px 24px;overflow-wrap:anywhere;white-space:normal}
 .match-column .opt-btn.matched{border:2px solid var(--button-color);box-shadow:inset 0 0 0 1px var(--button-color)}
 .match-column .opt-btn[data-pair]::before{content:attr(data-pair);display:grid;place-items:center;position:absolute;left:4px;top:50%;transform:translateY(-50%);width:19px;height:19px;border-radius:50%;border:1px solid var(--button-color);background:#fffaf0;color:#29221b;font-size:12px;font-weight:bold}
 .widget-wrapper .opt-btn.selected{outline:2px solid var(--button-color);outline-offset:-2px;box-shadow:inset 0 0 0 2px var(--button-color);filter:brightness(.91)}
 .widget-wrapper .opt-btn:focus-visible,.widget-wrapper .game-btn:focus-visible{outline:3px solid var(--button-color);outline-offset:1px}
-@media(max-width:600px){.opt-row.match-task{margin-left:0;max-width:100%}.match-grid{gap:7px}.match-column{gap:6px}.match-column .opt-btn{min-height:40px;padding:8px 17px;font-size:clamp(12px,calc(var(--game-size)*.78),16px)}.match-column .opt-btn[data-pair]::before{width:15px;height:15px;left:2px;font-size:10px}}
+@container avatarStage (max-width:600px) and (orientation:portrait){.opt-row.match-task{margin-left:0;max-width:100%}.match-grid{gap:7px}.match-column{gap:6px}.match-column .opt-btn{min-height:40px;padding:8px 17px;font-size:clamp(12px,calc(var(--game-size)*.78),16px)}.match-column .opt-btn[data-pair]::before{width:15px;height:15px;left:2px;font-size:10px}}
 
 
 /* 4.2: independent answer field and footer, used equally in native preview and exports */
@@ -207,15 +216,15 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 /* 4.4: independent game scene and device presentation */
 .tabs button{white-space:normal;line-height:1.2;padding:9px 5px}
 .widget-wrapper .chat-window.layout-edit{transition:none!important}
-.widget-wrapper{background-size:cover;background-position:center;background-repeat:no-repeat;container-type:inline-size;container-name:avatarStage}
+.widget-wrapper{background-size:cover;background-position:center;background-repeat:no-repeat;container-type:size;container-name:avatarStage}
 .widget-wrapper[data-device-format=phone] .chat-window,.widget-wrapper[data-device-format=tablet] .chat-window{border:6px solid var(--device-border,#29222a);box-shadow:0 12px 30px #0006,0 0 0 1px #ffffff28}
 .widget-wrapper[data-device-format=tablet] .chat-window{border-width:8px}
-@container avatarStage (max-width:550px){
+@container avatarStage (max-width:550px) and (orientation:portrait){
  .widget-wrapper[data-device-format=phone] .chat-window:not(.layout-edit),.widget-wrapper[data-device-format=tablet] .chat-window:not(.layout-edit){left:2%!important;top:2%!important;width:96%!important;height:96%!important}
  .widget-wrapper[data-device-format=phone] .chat-window:not(.layout-edit){border-width:4px}
  .widget-wrapper[data-device-format=tablet] .chat-window:not(.layout-edit){border-width:4px}
 }
-@container avatarStage (max-width:600px){
+@container avatarStage (max-width:600px) and (orientation:portrait){
  .chat-messages{padding:10px}
  .header-info{font-size:clamp(12px,var(--game-size),18px)}
  .game-progress{font-size:10px}
@@ -227,7 +236,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 .game-cover{position:absolute;inset:0;z-index:25;overflow:hidden;background-position:center;background-repeat:no-repeat;background-size:contain}
 .game-cover[hidden]{display:none}
 .game-cover-heading{position:absolute;left:5%;top:9%;width:90%;margin:0;text-align:center;line-height:1.18;white-space:pre-wrap;overflow-wrap:anywhere;max-height:45%;overflow:auto}
-.game-cover-play{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font:inherit;font-weight:bold;font-size:clamp(15px,3.8vw,38px);padding:4px;line-height:1.16;white-space:normal;overflow-wrap:anywhere;border:0;border-radius:12px;box-shadow:0 6px 16px #0005;background-repeat:no-repeat;background-position:center;background-size:contain}
+.game-cover-play{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font:inherit;font-weight:bold;font-size:clamp(15px,3.8cqw,38px);padding:4px;line-height:1.16;white-space:normal;overflow-wrap:anywhere;border:0;border-radius:12px;box-shadow:0 6px 16px #0005;background-repeat:no-repeat;background-position:center;background-size:contain}
 .game-cover-play.has-art{background-color:transparent!important;box-shadow:none;border-radius:0}
 .game-cover-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .game-cover-play .cover-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -239,7 +248,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 <body>
 
 <div id="editor-container">
-<header class="studio-head"><div class="brand-icon">◈</div><div><h1>Говорящий аватар <small>4.4</small></h1><p>Креативные уроки · студия интерактивных диалогов</p></div><span class="live-pill">● РЕДАКТОР</span></header>
+<header class="studio-head"><div class="brand-icon">◈</div><div><h1>Говорящий аватар <small>4.5</small></h1><p>Креативные уроки · студия интерактивных диалогов</p></div><span class="live-pill">● РЕДАКТОР</span></header>
 <div class="studio-grid">
 <aside class="settings">
 <nav class="tabs" aria-label="Разделы редактора">
@@ -257,7 +266,7 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
 <footer class="author">© Креативные уроки<br>Все права защищены, принадлежат Гальмиз Марии Александровне.</footer>
 </aside>
 <main class="preview-main">
-<div class="preview-head"><div><strong>Живой предпросмотр</strong><span>Изменения видны сразу · тестируйте готовый диалог</span></div><div class="preview-modes"><button id="btn-preview" class="tool-btn primary">▶ Тестировать</button><button id="btn-preview-reset" class="tool-btn" title="Сброс теста">↻</button><button id="btn-device" class="tool-btn">▣ Телефон</button><button id="btn-full" class="tool-btn">⛶</button></div></div>
+<div class="preview-head"><div><strong>Живой предпросмотр <span class="preview-aspect" id="preview-aspect">16:9</span></strong><span>Изменения видны сразу · тестируйте готовый диалог</span></div><div class="preview-modes"><button id="btn-preview" class="tool-btn primary">▶ Тестировать</button><button id="btn-preview-reset" class="tool-btn" title="Сброс теста">↻</button><button id="btn-device" class="tool-btn">▣ Телефон</button><button id="btn-full" class="tool-btn">⛶</button></div></div>
 <div class="toolbar" aria-label="Проект и экспорт">
 <button id="btn-reset" class="tool-btn">＋ Новый</button><button id="btn-load" class="tool-btn">📂 Загрузить JSON</button><button id="btn-save" class="tool-btn">💾 Сохранить</button><button id="btn-download-project" class="tool-btn">⬇ JSON</button><button id="btn-html" class="tool-btn">⬇ HTML</button><button id="btn-copy" class="tool-btn">Скопировать код</button><button id="btn-light" class="tool-btn primary">Облегчить код</button><button id="btn-code-file" class="tool-btn">⬇ Код</button><input id="project-file" type="file" accept=".json,application/json" hidden>
 </div>
@@ -591,14 +600,20 @@ html,body{height:100%;margin:0}body{display:block;padding:0;min-height:0;backgro
       function destroy(){seq++;active=false;opened=false;clearInterval(iv);clearTimeout(pending);clearTimeout(talkTimer);logs.querySelectorAll('audio').forEach(a=>a.pause());for(const a of Object.values(sounds))a.pause();picker?.remove();setup?.remove();ring.onclick=null;coverPlay.onclick=null;cover.hidden=true;close.onclick=null;send.onclick=null;input.onkeydown=null;win.classList.remove('open');ring.hidden=false;}
       ring.onclick=open;close.onclick=shut;send.onclick=()=>answer(input.value);input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();answer(input.value);}};return {open,destroy};
     }
-    function startPreview(designOnly=false,skipTitle=false){try{if(preview)preview.destroy();preview=null;clearHandles();let data=dataFor(!designOnly);if(designOnly){data.titleScreen.enabled=false;data.studentSetup=false;data.heroMode='single';data.typing=false;data.timer=false;if(!data.quests.length)data.quests=[{...newQuest(),type:'message',q:'Предпросмотр оформления',options:[],answers:[],pairList:[]}];}preview=mountGame($('preview-box').querySelector('.widget-wrapper'),data);if(designOnly||skipTitle||!data.titleScreen.enabled)preview.open();installHandles();}catch(e){status(e.message);}}
+    function startPreview(designOnly=false,skipTitle=false){try{if(preview)preview.destroy();preview=null;clearHandles();let data=dataFor(!designOnly);if(designOnly){data.titleScreen.enabled=false;data.studentSetup=false;if(data.heroMode==='select')data.heroMode='single';data.typing=false;data.timer=false;if(!data.quests.length)data.quests=[{...newQuest(),type:'message',q:'Предпросмотр оформления',options:[],answers:[],pairList:[]}];}preview=mountGame($('preview-box').querySelector('.widget-wrapper'),data);if(designOnly||skipTitle||!data.titleScreen.enabled)preview.open();installHandles();}catch(e){status(e.message);}}
     $('btn-preview').onclick=()=>startPreview();$('btn-preview-reset').onclick=()=>{updateIdle();status('Предпросмотр сброшен.');};
-    $('btn-device').onclick=()=>{let phone=$('stage-surround').classList.toggle('phone');$('btn-device').textContent=phone?'▣ Компьютер':'▣ Телефон';};
+    // Both exported landscape games and desktop preview share a logical 1280×720 canvas.
+    // Responsive portrait exports retain native viewport sizing.
+    function scaleSlide(root,host,mode='auto'){const rect=host.getBoundingClientRect(),w=rect.width,h=rect.height;if(!w||!h)return;if(mode==='auto'&&w<h){Object.assign(root.style,{position:'absolute',left:'0',top:'0',width:'100%',height:'100%',transform:'none',transformOrigin:'top left'});root.style.setProperty('--editor-handle-zoom','1');return;}const W=mode==='phone'?390:1280,H=mode==='phone'?390*16/9:720,scale=Math.min(w/W,h/H);Object.assign(root.style,{position:'absolute',left:Math.max(0,(w-W*scale)/2)+'px',top:Math.max(0,(h-H*scale)/2)+'px',width:W+'px',height:H+'px',transform:'scale('+scale+')',transformOrigin:'top left'});root.style.setProperty('--editor-handle-zoom',String(Math.min(3,Math.max(1,1/scale))));}
+    // Fit within both available axes. A landscape editor never stretches the 16:9 slide.
+    function fitPreview(){const box=$('preview-box'),surround=$('stage-surround'),style=getComputedStyle(surround),phone=surround.classList.contains('phone');const rect=surround.getBoundingClientRect(),px=k=>parseFloat(style[k])||0,cw=Math.max(0,rect.width-px('borderLeftWidth')-px('borderRightWidth')-px('paddingLeft')-px('paddingRight')),ch=Math.max(0,rect.height-px('borderTopWidth')-px('borderBottomWidth')-px('paddingTop')-px('paddingBottom'));if(!cw||!ch)return;const ratio=phone?9/16:16/9,w=Math.floor(Math.min(cw,ch*ratio,phone?390:Infinity)*64)/64;box.style.width=w+'px';box.style.height=w/ratio+'px';scaleSlide(box.querySelector('.widget-wrapper'),box,phone?'phone':'desktop');$('preview-aspect').textContent=phone?'9:16':'16:9';}
+    const previewObserver=globalThis.ResizeObserver?new ResizeObserver(fitPreview):null;if(previewObserver)previewObserver.observe($('stage-surround'));window.addEventListener('resize',fitPreview);document.addEventListener('fullscreenchange',fitPreview);requestAnimationFrame(fitPreview);
+    $('btn-device').onclick=()=>{let phone=$('stage-surround').classList.toggle('phone');$('btn-device').textContent=phone?'▣ Компьютер':'▣ Телефон';fitPreview();};
     $('btn-full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage-surround').requestFullscreen();}catch{status('Полноэкранный режим недоступен.');}};
     const appStyle=document.querySelector('style').textContent;
     const markup=document.querySelector('.widget-wrapper').outerHTML.replace(/\s+id="[^"]+"/g,'');
-    function makeHTML(){const data=dataFor();const css=appStyle+'\nhtml,body{margin:0;padding:0;width:100%;height:100%;min-height:0;background:transparent;overflow:hidden}body{display:block;color:#EAE2FF;font-family:Arial,sans-serif;background:transparent}.widget-wrapper{width:100%;height:100%;overflow:hidden}.chat-window{width:98%;height:98%}.chat-messages{overscroll-behavior:contain}.chat-header{flex-shrink:0}.avatar-ring{max-width:95%;max-height:95%}.opt-row{margin-left:30px}.avatar-ring[hidden]{display:none}';
-    return '<!doctype html><html lang="'+data.lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Гальмиз Мария Александровна"><title>Говорящий аватар</title><style>'+css+'</style></head><body>'+markup+'<script>'+setEmbeddedFont.toString()+';'+paintCover.toString()+';'+applyScene.toString()+';(' + mountGame.toString() + ')(document.querySelector(".widget-wrapper"),'+JSON.stringify(data).replace(/</g,'\\u003c')+');<\/script></body></html>';}
+    function makeHTML(){const data=dataFor();const css=appStyle+'\nhtml,body{margin:0;padding:0;width:100%;height:100%;min-height:0;background:transparent;overflow:hidden}body{display:block;color:#EAE2FF;font-family:Arial,sans-serif;background:transparent}.widget-wrapper{width:100%;height:100%;overflow:hidden}.chat-window{width:98%;height:98%}.chat-messages{overscroll-behavior:contain}.chat-header{flex-shrink:0}.avatar-ring{max-width:95%;max-height:95%}.avatar-ring[hidden]{display:none}';
+    return '<!doctype html><html lang="'+data.lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Гальмиз Мария Александровна"><title>Говорящий аватар</title><style>'+css+'</style></head><body>'+markup+'<script>'+setEmbeddedFont.toString()+';'+paintCover.toString()+';'+applyScene.toString()+';'+scaleSlide.toString()+';const gameRoot=document.querySelector(".widget-wrapper");const resizeGame=()=>scaleSlide(gameRoot,document.body);resizeGame();window.addEventListener("resize",resizeGame);(' + mountGame.toString() + ')(gameRoot,'+JSON.stringify(data).replace(/</g,'\\u003c')+');<\/script></body></html>';}
     function bytes64(arr){let s='';for(let i=0;i<arr.length;i+=0x6000)s+=String.fromCharCode(...arr.subarray(i,i+0x6000));return btoa(s);}
     async function genCode(compact,preparedHTML){let html=preparedHTML??makeHTML(),doc=html;if(compact){if(!globalThis.CompressionStream)throw Error('В этом браузере сжатие недоступно. Используйте обычный код или Chrome.');let z=new Uint8Array(await new Response(new Blob([html]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());doc='<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style><script>(async()=>{try{let b=Uint8Array.from(atob("'+bytes64(z)+'"),c=>c.charCodeAt(0)),h=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text();document.open();document.write(h);document.close()}catch(e){document.body.textContent="Не удалось распаковать игру / Unable to open game"}})()<\/script>';}return '<iframe title="Говорящий аватар" style="border:0;width:100%;height:100%;display:block;background:transparent" allow="autoplay" srcdoc="'+esc(doc)+'"></iframe>';}
     function formatBytes(n){return n>=1048576?(n/1048576).toFixed(2)+' МБ':n>=1024?(n/1024).toFixed(1)+' КБ':n+' Б';}
